@@ -20,6 +20,24 @@ serwera — nie podłączaj go do innych kontenerów jednocześnie.
 Compose buduje lokalny `Dockerfile`, który zawiera skrypt, panel salda i ikonę.
 Po zmianach tych plików ponownie użyj `docker compose up -d --build`.
 
+## Broń (QualityArmory)
+
+Serwer ma plugin [QualityArmory](https://modrinth.com/plugin/qualityarmory)
+2.2.1 z bronią palną — współczesną oraz z II wojny światowej (Kar98k,
+M1 Garand, MP40, PPSh-41, STEN, SW-1911, granaty).
+
+- `/qa shop` — sklep z bronią i amunicją; płaci się dolarami z `/bal`
+  (EssentialsX przez Vault). Ceny to domyślne ceny pluginu.
+- Broń można też craftować (domyślne receptury QualityArmory).
+- Broń rani moby i graczy. Reguła pełnej zbroi obowiązuje także broń:
+  gracza bez pełnej zbroi nie da się postrzelić.
+- Serwer wysyła graczom resource pack z modelami broni. Odrzucenie go nie
+  wyrzuca z serwera, ale broń wygląda wtedy jak zwykłe przedmioty.
+- Uprawnienie `qualityarmory.default` (strzelanie, crafting, sklep) nadaje
+  grupie `default` skrypt `scripts/qualityarmory-permissions.sk` przy starcie.
+
+W Cloud66 dopisz URL pluginu z `compose.yaml` do zmiennej `PLUGINS` w panelu.
+
 ## Cloud66
 
 Repozytorium zawiera `Dockerfile`, którego wymaga Cloud66 do zbudowania obrazu.
