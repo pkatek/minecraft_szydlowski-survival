@@ -1,0 +1,6 @@
+# QualityArmory daje strzelanie, crafting i sklep (/qa shop) tylko OP.
+# Przy każdym starcie nadajemy to grupie default; LuckPerms ignoruje
+# ponowne nadanie, więc uprawnienie się nie dubluje.
+on load:
+    wait 5 seconds
+    execute console command "lp group default permission set qualityarmory.default true"

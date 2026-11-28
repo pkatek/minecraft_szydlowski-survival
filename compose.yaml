@@ -36,6 +36,7 @@ services:
         https://cdn.modrinth.com/data/O4o4mKaq/versions/dGfCZHqk/GriefPrevention.jar
         https://cdn.modrinth.com/data/Nb4YI7u5/versions/WMpBeQ9P/VJobs-2.0-RELEASE.jar
         https://cdn.modrinth.com/data/zR6c1YxT/versions/VqtuqPLJ/EconomyShop-1.1.6.jar
+        https://cdn.modrinth.com/data/flkUwsSr/versions/Nyr2U0mp/QualityArmory.jar
     volumes:
       - minecraft-data:/data
 
