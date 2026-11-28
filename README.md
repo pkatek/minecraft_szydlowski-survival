@@ -38,6 +38,18 @@ M1 Garand, MP40, PPSh-41, STEN, SW-1911, granaty).
 
 W Cloud66 dopisz URL pluginu z `compose.yaml` do zmiennej `PLUGINS` w panelu.
 
+## PvP
+
+Reguły są w `scripts/full-armor-pvp.sk`. Gracz może zaatakować innego gracza
+(także bronią) tylko wtedy, gdy obaj mają włączone PvP, a ofiara ma pełną zbroję.
+
+- `/pvp` przełącza PvP, a `/pvp on` i `/pvp off` ustawiają je wprost.
+  Gracz z wyłączonym PvP nie może być atakowany ani atakować innych graczy.
+- Przez 30 sekund od zadania lub otrzymania obrażeń od gracza nie da się
+  wyłączyć PvP, żeby nie można było uciec z walki.
+- Nowi gracze zaczynają z wyłączonym PvP. Ustawienie zostaje po wylogowaniu
+  i restarcie serwera.
+
 ## Cloud66
 
 Repozytorium zawiera `Dockerfile`, którego wymaga Cloud66 do zbudowania obrazu.

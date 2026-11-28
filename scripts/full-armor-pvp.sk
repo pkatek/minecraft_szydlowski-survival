@@ -1,8 +1,59 @@
+# PvP wymaga, żeby obaj gracze mieli je włączone (/pvp) i żeby ofiara miała
+# pełną zbroję. Dotyczy też broni QualityArmory (atakującym jest strzelec).
 on damage of player:
     attacker is a player
+    # Własny granat lub strzała to nie PvP.
+    victim is not attacker
+    if {szydlowski.pvp.off::%uuid of attacker%} is true:
+        cancel event
+        send "&cMasz wyłączone PvP. Wpisz &e/pvp on&c, aby walczyć z innymi graczami." to attacker
+        stop
+    if {szydlowski.pvp.off::%uuid of victim%} is true:
+        cancel event
+        send "&c%name of victim% ma wyłączone PvP." to attacker
+        stop
     if victim's helmet is air or victim's chestplate is air or victim's leggings are air or victim's boots are air:
         cancel event
         send "&cPvP jest dostępne dopiero, gdy gracz ma pełną zbroję." to attacker
+        stop
+    # Blokuje /pvp off przez 30 sekund od walki (ucieczka z przegranej walki).
+    set {szydlowski.pvp.lastcombat::%uuid of attacker%} to now
+    set {szydlowski.pvp.lastcombat::%uuid of victim%} to now
+
+# Nowi gracze zaczynają z wyłączonym PvP; obecni zachowują włączone.
+on first join:
+    set {szydlowski.pvp.off::%uuid of player%} to true
+    wait 2 seconds
+    if player is online:
+        send "&7Masz wyłączone PvP. Wpisz &e/pvp on&7, aby walczyć z innymi graczami." to player
+
+command /pvp [<text>]:
+    executable by: players
+    trigger:
+        set {_key} to "%uuid of player%"
+        if arg-1 is set:
+            set {_mode} to arg-1 in lower case
+        else if {szydlowski.pvp.off::%{_key}%} is true:
+            set {_mode} to "on"
+        else:
+            set {_mode} to "off"
+        if {_mode} is "on":
+            delete {szydlowski.pvp.off::%{_key}%}
+            send "&aPvP włączone. Możesz walczyć z graczami, którzy też mają je włączone (ofiara musi mieć pełną zbroję)." to player
+            stop
+        if {_mode} is not "off":
+            send "&cUżycie: &e/pvp&c, &e/pvp on&c lub &e/pvp off&c." to player
+            stop
+        if {szydlowski.pvp.off::%{_key}%} is true:
+            send "&7Masz już wyłączone PvP." to player
+            stop
+        if {szydlowski.pvp.lastcombat::%{_key}%} is set:
+            if difference between {szydlowski.pvp.lastcombat::%{_key}%} and now is less than 30 seconds:
+                set {_left} to ceil(30 - (unix timestamp of now - unix timestamp of {szydlowski.pvp.lastcombat::%{_key}%}))
+                send "&cNie możesz wyłączyć PvP w trakcie walki. Spróbuj za &e%{_left}% s&c." to player
+                stop
+        set {szydlowski.pvp.off::%{_key}%} to true
+        send "&aPvP wyłączone. Nikt Cię nie zaatakuje, ale Ty też nie możesz atakować graczy. Wpisz &e/pvp on&a, aby je włączyć." to player
 
 on first join:
     set {_newPlayer} to player
