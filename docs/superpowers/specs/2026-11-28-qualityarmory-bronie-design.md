@@ -63,10 +63,11 @@ Wybrał użytkownik: QualityArmory, wszystkie bronie.
 - Użytkownika: każdy gracz może sam wyłączyć PvP; dotyczy tylko jego —
   pozostali walczą między sobą normalnie. Gracz z wyłączonym PvP nie może być
   atakowany ani atakować innych graczy.
+- Użytkownika: nowi gracze zaczynają z wyłączonym PvP (ustawiane przy pierwszym
+  wejściu; istniejący gracze zostają z włączonym).
 - Moje (do korekty):
   - Komenda `/pvp [on|off]` (bez argumentu przełącza), ustawienie zapisane
     na stałe (zmienna Skript po UUID).
-  - Nowi gracze mają PvP włączone (zachowanie jak dotychczas).
   - Blokada ucieczki: nie można wyłączyć PvP przez 30 s od ostatniego
     zadania lub otrzymania obrażeń od gracza.
   - Reguła pełnej zbroi działa dalej; walka wymaga, by obaj mieli PvP

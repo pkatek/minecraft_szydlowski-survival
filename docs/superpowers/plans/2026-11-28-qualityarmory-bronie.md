@@ -109,9 +109,9 @@ Jeśli test zbroi z Step 3 nie przejdzie (QA zadaje obrażenia bez gracza jako a
 **Interfaces:**
 - Produces: zmienne Skript `{szydlowski.pvp.off::<uuid>}` (true = PvP wyłączone; brak = włączone) i `{szydlowski.pvp.lastcombat::<uuid>}` (data ostatnich obrażeń PvP).
 
-Zachowanie (spec, „Dodatek”): `/pvp` przełącza, `/pvp on|off` ustawia. Atak gracz→gracz jest anulowany, gdy atakujący LUB ofiara ma PvP wyłączone (komunikat do atakującego: kto ma wyłączone), a dalej obowiązuje reguła pełnej zbroi. Gdy obrażenia przejdą, obu graczom zapisuje się `lastcombat = now`. `/pvp off` w ciągu 30 s od `lastcombat` jest odrzucane z komunikatem, ile sekund zostało.
+Zachowanie (spec, „Dodatek”): `/pvp` przełącza, `/pvp on|off` ustawia. Atak gracz→gracz jest anulowany, gdy atakujący LUB ofiara ma PvP wyłączone (komunikat do atakującego: kto ma wyłączone), a dalej obowiązuje reguła pełnej zbroi. Gdy obrażenia przejdą, obu graczom zapisuje się `lastcombat = now`. `/pvp off` w ciągu 30 s od `lastcombat` jest odrzucane z komunikatem, ile sekund zostało. Przy pierwszym wejściu (`on first join`) gracz dostaje `{szydlowski.pvp.off::<uuid>}` = true i komunikat, jak włączyć PvP.
 
-- [ ] **Step 1: Test statyczny** `tests/test-pvp-toggle.sh` (styl jak `tests/test-qualityarmory-setup.sh`). Asercje `grep -qF` na `scripts/full-armor-pvp.sk`: `command /pvp`, `{szydlowski.pvp.off::`, `{szydlowski.pvp.lastcombat::`, `30 seconds`; oraz że sprawdzenie PvP-off występuje w pliku przed sprawdzeniem zbroi (`awk` porównujący numery linii `szydlowski.pvp.off` i `victim's helmet`). Koniec: `printf 'pvp toggle: OK\n'`.
+- [ ] **Step 1: Test statyczny** `tests/test-pvp-toggle.sh` (styl jak `tests/test-qualityarmory-setup.sh`). Asercje `grep -qF` na `scripts/full-armor-pvp.sk`: `command /pvp`, `{szydlowski.pvp.off::`, `{szydlowski.pvp.lastcombat::`, `30 seconds`, `on first join` ustawiające `szydlowski.pvp.off`; oraz że sprawdzenie PvP-off występuje w pliku przed sprawdzeniem zbroi (`awk` porównujący numery linii `szydlowski.pvp.off` i `victim's helmet`). Koniec: `printf 'pvp toggle: OK\n'`.
 
 - [ ] **Step 2: Uruchom — FAIL**
 
@@ -125,9 +125,9 @@ Expected: FAIL (brak `command /pvp`)
 Run: `sh tests/test-pvp-toggle.sh && sh tests/test-qualityarmory-setup.sh`
 Expected: `pvp toggle: OK` i `qualityarmory setup: OK`
 
-- [ ] **Step 5: README** — `/pvp`, `/pvp on`, `/pvp off`, 30 s blokady, domyślnie włączone.
+- [ ] **Step 5: README** — `/pvp`, `/pvp on`, `/pvp off`, 30 s blokady, nowi gracze zaczynają z wyłączonym PvP.
 
-- [ ] **Step 6: Weryfikacja na serwerze**: po restarcie Skript ładuje skrypt bez błędów (`/sk reload full-armor-pvp` → brak błędów); A `/pvp off` → B nie może zaatakować A i A nie może zaatakować B; B ↔ C walczą; po ataku `/pvp off` odrzucone przez 30 s; ustawienie przetrwa relog.
+- [ ] **Step 6: Weryfikacja na serwerze**: po restarcie Skript ładuje skrypt bez błędów (`/sk reload full-armor-pvp` → brak błędów); A `/pvp off` → B nie może zaatakować A i A nie może zaatakować B; B ↔ C walczą; po ataku `/pvp off` odrzucone przez 30 s; ustawienie przetrwa relog; nowy gracz ma PvP wyłączone.
 
 - [ ] **Step 7: Commit**
 
