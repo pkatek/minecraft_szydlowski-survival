@@ -18,4 +18,4 @@ COPY server-icon.png /opt/minecraft/server-icon.png
 COPY scripts/*.sk /plugins/Skript/scripts/
 COPY config/scoreboards.yml /plugins/SimpleScore/scoreboards.yml
 COPY config/griefprevention-economy.json /opt/minecraft/griefprevention-economy.json
-COPY --chmod=755 scripts/configure-claims.sh scripts/configure-qualityarmory-prices.sh scripts/pre-start.sh /opt/minecraft/
+COPY --chmod=755 scripts/configure-claims.sh scripts/configure-qualityarmory-prices.sh scripts/generate-qualityarmory-sell-table.sh scripts/pre-start.sh /opt/minecraft/
