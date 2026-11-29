@@ -42,10 +42,11 @@ M1 Garand, MP40, PPSh-41, STEN, SW-1911, granaty).
   2 = 1 serce, gracz ma 20): obrażenia ×0,6 względem pluginu, ale jeden strzał
   najwyżej 5 (łuk ~6), najwyżej 10 na sekundę (miecz diamentowy ~11), strzał
   w głowę ×1,3 (plugin ×3,5) i najwyżej 10 (5 serc), bez natychmiastowego
-  zabijania. Przykłady: AK-47 1,8 (głowa 2,3), Kar98k 5 (głowa 6,5),
+  zabijania. Pistolety mają mnożnik ×1,0. Przykłady: AK-47 1,8 (głowa 2,3),
+  Glock 3 (głowa 3,9), Deagle 5, Kar98k 5 (głowa 6,5),
   strzelba 5 za cały strzał, RPG 5. Ustawia to przed startem
   `scripts/configure-qualityarmory-combat.sh`; wartości zmienisz zmiennymi
-  `QA_GUN_DAMAGE_MULTIPLIER`, `QA_HEADSHOT_MULTIPLIER`, `QA_GUN_MAX_SHOT_DAMAGE`,
+  `QA_GUN_DAMAGE_MULTIPLIER`, `QA_PISTOL_DAMAGE_MULTIPLIER`, `QA_HEADSHOT_MULTIPLIER`, `QA_GUN_MAX_SHOT_DAMAGE`,
   `QA_GUN_MAX_DPS` i `QA_GUN_MAX_HEADSHOT_DAMAGE`.
 - Broń rani moby i graczy. Gracza można postrzelić tylko wtedy, gdy obaj mają
   włączone PvP (`/pvp`).

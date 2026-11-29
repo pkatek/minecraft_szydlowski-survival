@@ -10,8 +10,10 @@
 #                   QA_GUN_MAX_DPS / (strzały_na_sekundę * pociski),  (10; miecz diamentowy: 11)
 #                   QA_GUN_MAX_HEADSHOT_DAMAGE / (mnożnik_głowy * pociski)) (10 = 5 serc)
 #    Wartości w punktach zdrowia (2 = 1 serce); gracz ma 20.
+#    Pistolety (weapontype: PISTOL) mają własny mnożnik QA_PISTOL_DAMAGE_MULTIPLIER (1.0).
 #    strzały na sekundę: automat 2 * firerate (QA strzela co 10/firerate ticków),
-#    pozostałe 1 / delayForShoot (domyślnie 0.3 s).
+#    pozostałe 1 / delayForShoot (domyślnie 0.3 s), ale najwyżej 2 — tyle
+#    realnie wychodzi z klikania.
 #
 # Idempotentny jak ceny: pierwsze uruchomienie zapisuje obrażenia pluginu jako
 # szydlowskiBaseDamage, każde kolejne liczy damage od nich. Przepisanie pliku
@@ -19,15 +21,16 @@
 set -eu
 
 damage_multiplier=${QA_GUN_DAMAGE_MULTIPLIER:-0.6}
+pistol_multiplier=${QA_PISTOL_DAMAGE_MULTIPLIER:-1.0}
 headshot_multiplier=${QA_HEADSHOT_MULTIPLIER:-1.3}
 max_shot=${QA_GUN_MAX_SHOT_DAMAGE:-5}
 max_dps=${QA_GUN_MAX_DPS:-10}
 max_head=${QA_GUN_MAX_HEADSHOT_DAMAGE:-10}
 qa_dir="${SERVER_DIR:-/data}/plugins/QualityArmory"
 
-for value in "$damage_multiplier" "$headshot_multiplier" "$max_shot" "$max_dps" "$max_head"; do
+for value in "$damage_multiplier" "$pistol_multiplier" "$headshot_multiplier" "$max_shot" "$max_dps" "$max_head"; do
     if ! awk -v m="$value" 'BEGIN { exit !(m ~ /^[0-9]+([.][0-9]+)?$/ && m > 0) }'; then
-        printf 'QA_GUN_DAMAGE_MULTIPLIER, QA_HEADSHOT_MULTIPLIER, QA_GUN_MAX_SHOT_DAMAGE, QA_GUN_MAX_DPS and QA_GUN_MAX_HEADSHOT_DAMAGE must be positive numbers (e.g. 0.6).\n' >&2
+        printf 'QA_GUN_DAMAGE_MULTIPLIER, QA_PISTOL_DAMAGE_MULTIPLIER, QA_HEADSHOT_MULTIPLIER, QA_GUN_MAX_SHOT_DAMAGE, QA_GUN_MAX_DPS and QA_GUN_MAX_HEADSHOT_DAMAGE must be positive numbers (e.g. 0.6).\n' >&2
         exit 1
     fi
 done
@@ -54,7 +57,7 @@ if [ -d "$qa_dir/newGuns" ]; then
         [ -f "$file" ] || continue
         tmp="$file.tmp-combat"
         # Tylko klucze top-level (bez wcięcia).
-        if ! awk -v mult="$damage_multiplier" -v hs="$headshot_multiplier" -v maxshot="$max_shot" -v maxdps="$max_dps" -v maxhead="$max_head" '
+        if ! awk -v mult="$damage_multiplier" -v pmult="$pistol_multiplier" -v hs="$headshot_multiplier" -v maxshot="$max_shot" -v maxdps="$max_dps" -v maxhead="$max_head" '
             function num(line) { sub(/^[^:]*:[[:space:]]*/, "", line); gsub(/["\047[:space:]]/, "", line); return line }
             FNR == NR {
                 if ($0 ~ /^damage:/) dmg = num($0)
@@ -63,6 +66,7 @@ if [ -d "$qa_dir/newGuns" ]; then
                 if ($0 ~ /^firerate:/) rate = num($0)
                 if ($0 ~ /^delayForShoot:/) delay = num($0)
                 if ($0 ~ /^bullets-per-shot:/) pellets = num($0)
+                if ($0 ~ /^weapontype:/) wtype = num($0)
                 next
             }
             FNR == 1 {
@@ -72,7 +76,8 @@ if [ -d "$qa_dir/newGuns" ]; then
                 if (auto == "true" && rate ~ /^[0-9]+$/ && rate > 0) sps = 2 * rate
                 else if (delay ~ /^[0-9]+([.][0-9]+)?$/ && delay > 0) sps = 1 / delay
                 else sps = 1 / 0.3
-                d = base * mult
+                if (auto != "true" && sps > 2) sps = 2
+                d = base * (wtype == "PISTOL" ? pmult : mult)
                 if (maxshot / pellets < d) d = maxshot / pellets
                 if (maxdps / (sps * pellets) < d) d = maxdps / (sps * pellets)
                 if (maxhead / (hs * pellets) < d) d = maxhead / (hs * pellets)

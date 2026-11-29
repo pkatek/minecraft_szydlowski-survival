@@ -23,6 +23,8 @@ printf 'name: ak47\ndamage: 3\nisAutomatic: true\nfirerate: 2\nprice: 20000\n' >
 printf 'name: minigun\ndamage: 2\nisAutomatic: true\nfirerate: 5\n' > "$qa/newGuns/default_minigun.yml"
 printf 'name: remington\ndamage: 3\nbullets-per-shot: 20\ndelayForShoot: 1\n' > "$qa/newGuns/default_remington.yml"
 printf 'name: rpg\ndamage: 100\ndelayForShoot: 1\n' > "$qa/newGuns/default_rpg.yml"
+printf 'name: glock\nweapontype: PISTOL\ndamage: 3\n' > "$qa/newGuns/default_glock.yml"
+printf 'name: deagle\nweapontype: PISTOL\ndamage: 8\n' > "$qa/newGuns/default_deagle.yml"
 printf 'name: grenade\ndamage: 100\n' > "$qa/misc/default_grenade.yml"
 
 value() { awk -v key="$2" '$0 ~ "^" key ":" { sub(/^[^:]*:[[:space:]]*/, ""); print }' "$1"; }
@@ -38,6 +40,9 @@ for run in 1 2 3; do
     # Strzelba: 20 śrucin -> 5/20 = 0.25 na śrucinę (cały strzał 5).
     [ "$(value "$qa/newGuns/default_remington.yml" damage)" = 0.25 ] || fail "run $run: shotgun not capped per shot"
     [ "$(value "$qa/newGuns/default_rpg.yml" damage)" = 5 ] || fail "run $run: rpg not capped at 5"
+    # Pistolety: mnożnik 1.0, półautomat najwyżej 2 strzały/s (DPS 10 -> 5 na strzał).
+    [ "$(value "$qa/newGuns/default_glock.yml" damage)" = 3 ] || fail "run $run: glock is not 3"
+    [ "$(value "$qa/newGuns/default_deagle.yml" damage)" = 5 ] || fail "run $run: deagle is not capped at 5"
     [ "$(value "$qa/newGuns/default_kar98k.yml" headshotMultiplier)" = 1.3 ] || fail "run $run: headshot multiplier not 1.3"
     [ "$(value "$qa/newGuns/default_ak47.yml" headshotMultiplier)" = 1.3 ] || fail "run $run: missing headshot multiplier not added"
     [ "$(grep -c '^headshotMultiplier:' "$qa/newGuns/default_kar98k.yml")" = 1 ] || fail "run $run: duplicate headshotMultiplier"
