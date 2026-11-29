@@ -32,7 +32,8 @@ on command:
         cancel event
         set {_have} to item amount of {_tool}
         set {_n} to {_have}
-        if {_args::%{_pos}%} is set:
+        # Brak lub pusty argument oznacza sprzedaż całego stosu.
+        if {_args::%{_pos}%} is set and {_args::%{_pos}%} is not "":
             set {_n} to {_args::%{_pos}%} parsed as number
             if {_n} is not set:
                 send "&cUżycie: &e/sell [ilość]" to player
