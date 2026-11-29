@@ -19,12 +19,12 @@ function appleBuild(t: number) :: item:
     if {_t} is 1:
         set {_i} to enchanted golden apple
         set name of {_i} to "&6&lLegendarne jabłko"
-        set lore of {_i} to "&7Zjedz, aby dostać &c+1 ❤ &7na stałe.", "&7Po śmierci tracisz 1 stałe serce i wszystkie serca do śmierci.", "&8szydlowski:skrzynki"
+        set lore of {_i} to "&7Zjedz, aby dostać &c+1 ❤ &7na stałe.", "&7Po śmierci tracisz 1 stałe serce i wszystkie serca do śmierci." and "&8szydlowski:skrzynki"
         set custom model data of {_i} to 7702001
     else:
         set {_i} to golden apple
         set name of {_i} to "&eJabłko szczęścia"
-        set lore of {_i} to "&750%%: &c+1 ❤ &7na stałe", "&750%%: &c+1 ❤ &7do śmierci", "&7Po śmierci tracisz 1 stałe serce i wszystkie serca do śmierci.", "&8szydlowski:skrzynki"
+        set lore of {_i} to "&750%%: &c+1 ❤ &7na stałe", "&750%%: &c+1 ❤ &7do śmierci", "&7Po śmierci tracisz 1 stałe serce i wszystkie serca do śmierci." and "&8szydlowski:skrzynki"
         set custom model data of {_i} to 7702002
     return {_i}
 
@@ -112,7 +112,9 @@ on death of player:
     if {_stale} > 0:
         set {szydlowski.serca.stale::%{_u}%} to {_stale} - 1
     delete {szydlowski.serca.smierc::%{_u}%}
-    if {_stale} > 0 or {_smierc} > 0:
+    if {_stale} > 0:
+        set {szydlowski.serca.strata::%{_u}%} to true
+    if {_smierc} > 0:
         set {szydlowski.serca.strata::%{_u}%} to true
 
 on respawn:

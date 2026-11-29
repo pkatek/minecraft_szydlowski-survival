@@ -20,6 +20,9 @@ done
 grep -qF 'floor({_n}) is not {_n}' "$sk" || fail "sprzedaz.sk must reject non-integer amounts"
 
 grep -qF 'if loop-value is not "":' "$sk" || fail "sprzedaz.sk must drop empty argument tokens"
-grep -qF 'is set and {_args::%{_pos}%} is not ""' "$sk" || fail "sprzedaz.sk must treat an empty amount as the whole stack"
+# Brak argumentu ilości (puste człony są pomijane) = sprzedaż całego stosu.
+grep -qF 'if {_args::%{_pos}%} is set:' "$sk" || fail "sprzedaz.sk must treat a missing amount as the whole stack"
+# "arguments split at" nie parsuje się w Skript 2.17; argumenty z pełnej komendy.
+grep -qF 'split full command at " "' "$sk" || fail "sprzedaz.sk must read arguments from the full command"
 
 printf 'sprzedaz: OK\n'

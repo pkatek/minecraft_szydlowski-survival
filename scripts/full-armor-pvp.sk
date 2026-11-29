@@ -12,7 +12,13 @@ on damage of player:
         cancel event
         send "&c%name of victim% ma wyłączone PvP." to attacker
         stop
-    if victim's helmet is air or victim's chestplate is air or victim's leggings are air or victim's boots are air:
+    # Skript 2.17 nie łączy warunków przez or w jednej linii — "if any".
+    if any:
+        victim's helmet is air
+        victim's chestplate is air
+        victim's leggings are air
+        victim's boots are air
+    then:
         cancel event
         send "&cPvP jest dostępne dopiero, gdy gracz ma pełną zbroję." to attacker
         stop
@@ -57,9 +63,12 @@ command /pvp [<text>]:
 
 on first join:
     set {_newPlayer} to player
-    if {_newPlayer} has permission "jobs.limit.18" and {_newPlayer} has permission "jobs.cooldown.instant":
+    if all:
+        {_newPlayer} has permission "jobs.limit.18"
+        {_newPlayer} has permission "jobs.cooldown.instant"
+    then:
         wait 1 second
-        set {_jobs::*} to "miner", "farmer", "lumberjack", "hunter", "fisherman", "builder", "digger", "brewer", "enchanter", "weaponsmith", "crafter", "explorer", "cook", "trader", "redstoner", "tamer", "archaeologist", "blacksmith"
+        set {_jobs::*} to "miner", "farmer", "lumberjack", "hunter", "fisherman", "builder", "digger", "brewer", "enchanter", "weaponsmith", "crafter", "explorer", "cook", "trader", "redstoner", "tamer", "archaeologist" and "blacksmith"
         loop {_jobs::*}:
             execute {_newPlayer} command "vjobs join %loop-value%"
         if {_newPlayer} is online:

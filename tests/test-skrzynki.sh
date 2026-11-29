@@ -40,7 +40,8 @@ grep -qF '/crates' "$repo_dir/config/scoreboards.yml" || fail "scoreboards.yml i
 [ "$(head -n 1 "$repo_dir/config/scoreboards.yml")" = 'default:' ] || fail "scoreboards.yml must start with 'default:' (lowercase), otherwise the sidebar is hidden"
 
 # Lint dla wszystkich skryptów: gołe loop-value w pętli zagnieżdżonej w innej
-# pętli (Skript: "multiple loops match") oraz nieparzysta liczba znaków %.
+# pętli (Skript: "multiple loops match"), nieparzysta liczba znaków % oraz
+# warunki łączone przez and/or w jednej linii.
 for sk in "$repo_dir"/scripts/*.sk; do
     awk -v f="$(basename "$sk")" '
         /^[ \t]*#/ || /^[ \t]*$/ { next }
@@ -51,6 +52,13 @@ for sk in "$repo_dir"/scripts/*.sk; do
                 printf "FAIL: %s:%d: bare loop-value in nested loop\n", f, NR > "/dev/stderr"; bad = 1
             }
             if ($0 ~ /^[ \t]*loop /) stack[++depth] = ind
+            # Skript 2.17 nie parsuje warunków łączonych przez and/or w jednej
+            # linii (np. "A < 1 or B > 2"); trzeba "if any:"/"if all:" albo
+            # osobne if-y. Lista wartości ("x is \"a\" or \"b\"") jest dozwolona.
+            c = $0; gsub(/"[^"]*"/, "S", c)
+            if (c ~ /^[ \t]*(else if|if|while) / && c ~ /( is | are |<|>| contains | has | can).* (and|or) .*( is | are |<|>| contains | has | can)/) {
+                printf "FAIL: %s:%d: and/or between conditions (use if any:/if all:)\n", f, NR > "/dev/stderr"; bad = 1
+            }
             t = $0; gsub(/%%/, "", t)
             n = gsub(/%/, "", t)
             if (n % 2 == 1) {

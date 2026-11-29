@@ -100,7 +100,7 @@ function crateKindPool(k: number) :: texts:
         add "efficiency:5:" to {_p::*}
         add "fortune:3:F" to {_p::*}
         add "silk touch:1:F" to {_p::*}
-    else if {_k} is 3 or {_k} is 4:
+    else if {_k} is 3 or 4:
         add "efficiency:5:" to {_p::*}
         add "fortune:3:F" to {_p::*}
         add "silk touch:1:F" to {_p::*}
@@ -182,7 +182,10 @@ function crateBuildReward(k: number, r: number) :: item:
     set {_count} to random integer between 2 and 4
     # while zamiast loop: goły loop-value w pętlach wewnętrznych ma jednoznaczne znaczenie.
     set {_done} to 0
-    while {_done} < {_count} and size of {_cand::*} > 0:
+    # Skript 2.17 nie łączy warunków przez and/or w jednej linii.
+    while {_done} < {_count}:
+        if size of {_cand::*} is 0:
+            exit loop
         add 1 to {_done}
         set {_pick} to random integer between 1 and size of {_cand::*}
         set {_parts::*} to split {_cand::%{_pick}%} at ":"
@@ -196,8 +199,9 @@ function crateBuildReward(k: number, r: number) :: item:
             set {_drop} to false
             if {_o::1} is {_ename}:
                 set {_drop} to true
-            if {_group} is not "" and {_o::3} is {_group}:
-                set {_drop} to true
+            if {_group} is not "":
+                if {_o::3} is {_group}:
+                    set {_drop} to true
             # Riptide wyklucza loyalty i channeling (i odwrotnie).
             if {_ename} is "riptide":
                 if {_o::1} is "loyalty" or "channeling":

@@ -5,10 +5,13 @@ on command:
     player is a player
     set {_cmd} to command in lower case
     replace all "economyshop:" in {_cmd} with ""
-    # Puste człony (podwójne spacje) są pomijane: "/sell  10" to "/sell 10".
-    loop arguments split at " ":
-        if loop-value is not "":
-            add loop-value to {_args::*}
+    # Argumenty z pełnej komendy (bez jej nazwy); puste człony (podwójne
+    # spacje) są pomijane: "/sell  10" to "/sell 10".
+    set {_words::*} to split full command at " "
+    loop {_words::*}:
+        if loop-index is not "1":
+            if loop-value is not "":
+                add loop-value to {_args::*}
     set {_pos} to 1
     if {_cmd} is "sell" or "quicksell":
         set {_pos} to 1
@@ -36,13 +39,16 @@ on command:
         set {_have} to item amount of {_tool}
         set {_n} to {_have}
         # Brak lub pusty argument oznacza sprzedaż całego stosu.
-        if {_args::%{_pos}%} is set and {_args::%{_pos}%} is not "":
+        if {_args::%{_pos}%} is set:
             set {_n} to {_args::%{_pos}%} parsed as number
             if {_n} is not set:
                 send "&cUżycie: &e/sell [ilość]" to player
                 stop
             # Tylko liczby całkowite >= 1 są poprawną ilością.
-            if {_n} < 1 or floor({_n}) is not {_n}:
+            if any:
+                {_n} < 1
+                floor({_n}) is not {_n}
+            then:
                 send "&cUżycie: &e/sell [ilość]" to player
                 stop
             if {_n} > {_have}:
