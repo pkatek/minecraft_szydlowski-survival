@@ -1,0 +1,126 @@
+# Jabłka serc: Legendarne jabłko (+1 serce na stałe) i Jabłko szczęścia
+# (50% na stałe, 50% do śmierci). Sprzedaż z menu /crates jest w skrzynki.sk.
+# Zmienne: {szydlowski.serca.stale::%uuid%} - dodatkowe stałe serca,
+# {szydlowski.serca.smierc::%uuid%} - dodatkowe serca do śmierci.
+
+options:
+    cena_legendarne: 100000
+    cena_szczescia: 20000
+    max_dodatkowe: 20
+
+# Cena jabłka typu t (1 = Legendarne, 2 = Szczęścia).
+function applePrice(t: number) :: number:
+    if {_t} is 1:
+        return {@cena_legendarne}
+    return {@cena_szczescia}
+
+# Jabłko typu t (1 = Legendarne, 2 = Szczęścia).
+function appleBuild(t: number) :: item:
+    if {_t} is 1:
+        set {_i} to enchanted golden apple
+        set name of {_i} to "&6&lLegendarne jabłko"
+        set lore of {_i} to "&7Zjedz, aby dostać &c+1 ❤ &7na stałe.", "&7Po śmierci tracisz 1 stałe serce i wszystkie serca do śmierci.", "&8szydlowski:skrzynki"
+        set custom model data of {_i} to 7702001
+    else:
+        set {_i} to golden apple
+        set name of {_i} to "&eJabłko szczęścia"
+        set lore of {_i} to "&750%%: &c+1 ❤ &7na stałe", "&750%%: &c+1 ❤ &7do śmierci", "&7Po śmierci tracisz 1 stałe serce i wszystkie serca do śmierci.", "&8szydlowski:skrzynki"
+        set custom model data of {_i} to 7702002
+    return {_i}
+
+# Rozpoznanie jabłka: 1, 2 albo -1, gdy to nie nasze jabłko.
+function appleDecode(i: item) :: number:
+    set {_found} to false
+    loop uncolored lore of {_i}:
+        if loop-value contains "szydlowski:skrzynki":
+            set {_found} to true
+    if {_found} is false:
+        return -1
+    if {_i} is enchanted golden apple:
+        if (custom model data of {_i}) is 7702001:
+            return 1
+    if {_i} is golden apple:
+        if (custom model data of {_i}) is 7702002:
+            return 2
+    return -1
+
+# Maks. zdrowie (w sercach) = 10 + stałe + do śmierci, nigdy poniżej 10.
+function heartsApply(p: player):
+    set {_n} to 10 + {szydlowski.serca.stale::%uuid of {_p}%} + {szydlowski.serca.smierc::%uuid of {_p}%}
+    if {_n} < 10:
+        set {_n} to 10
+    set max health of {_p} to {_n}
+
+# Zakup jabłka typu t: miejsce, saldo, pobranie, danie.
+function appleBuy(p: player, t: number):
+    set {_apple} to appleBuild({_t})
+    set {_cena} to applePrice({_t})
+    if {_p} can't hold {_apple}:
+        send "&cZrób miejsce w ekwipunku." to {_p}
+        stop
+    if balance of {_p} < {_cena}:
+        send "&cZa mało pieniędzy. Jabłko kosztuje &e%{_cena}%$&c." to {_p}
+        stop
+    remove {_cena} from {_p}'s balance
+    give {_apple} to {_p}
+    send "&aKupiono jabłko. Zjedz je, aby dostać serce." to {_p}
+
+on consume:
+    set {_t} to appleDecode(event-item)
+    if {_t} < 1:
+        stop
+    # Bez efektów vanilla (złote jabłko dałoby wchłanianie i regenerację).
+    cancel event
+    set {_u} to uuid of player
+    if {szydlowski.serca.stale::%{_u}%} + {szydlowski.serca.smierc::%{_u}%} >= {@max_dodatkowe}:
+        send "&cMasz już maksymalnie 30 serc." to player
+        stop
+    # Zabierz dokładnie jedno zjedzone jabłko: ręka główna, a gdy tam go nie ma - lewa.
+    if appleDecode(player's tool) is {_t}:
+        if item amount of player's tool > 1:
+            set item amount of player's tool to (item amount of player's tool - 1)
+        else:
+            set player's tool to air
+    else:
+        if item amount of player's offhand tool > 1:
+            set item amount of player's offhand tool to (item amount of player's offhand tool - 1)
+        else:
+            set player's offhand tool to air
+    set {_perm} to true
+    if {_t} is 2:
+        if (random integer between 1 and 2) is 2:
+            set {_perm} to false
+    if {_perm} is true:
+        add 1 to {szydlowski.serca.stale::%{_u}%}
+        if {_t} is 1:
+            send "&6+1 serce na stałe!" to player
+        else:
+            send "&6Szczęście! +1 serce na stałe!" to player
+    else:
+        add 1 to {szydlowski.serca.smierc::%{_u}%}
+        send "&e+1 serce do śmierci." to player
+    heartsApply(player)
+    heal player by 1
+    play sound "entity.player.levelup" to player
+
+on death of player:
+    set {_u} to uuid of victim
+    set {_stale} to {szydlowski.serca.stale::%{_u}%}
+    set {_smierc} to {szydlowski.serca.smierc::%{_u}%}
+    if {_stale} > 0:
+        set {szydlowski.serca.stale::%{_u}%} to {_stale} - 1
+    delete {szydlowski.serca.smierc::%{_u}%}
+    if {_stale} > 0 or {_smierc} > 0:
+        set {szydlowski.serca.strata::%{_u}%} to true
+
+on respawn:
+    wait 1 tick
+    heartsApply(player)
+    set {_u} to uuid of player
+    if {szydlowski.serca.strata::%{_u}%} is set:
+        delete {szydlowski.serca.strata::%{_u}%}
+        send "&cStraciłeś serca po śmierci. Masz teraz &e%max health of player% ❤&c." to player
+
+on join:
+    wait 1 tick
+    heartsApply(player)
