@@ -19,6 +19,7 @@ done
 
 grep -qF 'floor({_n}) is not {_n}' "$sk" || fail "sprzedaz.sk must reject non-integer amounts"
 
+grep -qF 'if loop-value is not "":' "$sk" || fail "sprzedaz.sk must drop empty argument tokens"
 grep -qF 'is set and {_args::%{_pos}%} is not ""' "$sk" || fail "sprzedaz.sk must treat an empty amount as the whole stack"
 
 printf 'sprzedaz: OK\n'

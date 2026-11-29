@@ -87,8 +87,6 @@ on inventory click:
     # Tylko kliknięcia w górny ekwipunek (menu), nie w ekwipunek gracza.
     if clicked inventory is player's inventory:
         stop
-    if clicked item is air:
-        stop
     set {_slot} to index of event-slot
     if {_menu} is "1":
         # Gniazda 1-6: niespodzianka i rzadkości 1-5.
@@ -140,6 +138,10 @@ on right click:
     if {_r} is 0:
         set {_r} to crateRollRarity()
     set {_reward} to crateBuildReward({_k}, {_r})
+    if {_reward} is not set:
+        send "&cNie udało się otworzyć skrzynki. Spróbuj ponownie lub zgłoś to administracji." to player
+        delete metadata value "szydlowski.skrzynki.otwieranie" of player
+        stop
     if player can't hold {_reward}:
         send "&cZrób miejsce w ekwipunku." to player
     else:

@@ -34,7 +34,9 @@ M1 Garand, MP40, PPSh-41, STEN, SW-1911, granaty).
 - Komendy `/qa shop` i `/pvp` są widoczne na panelu po prawej stronie ekranu.
 - `/sell` z bronią, amunicją lub innym przedmiotem z `/qa shop` w ręce sprzedaje
   go za połowę aktualnej ceny ze sklepu (amunicja za sztukę). Tabelę cen tworzy
-  przy starcie `scripts/generate-qualityarmory-sell-table.sh`.
+  przy starcie `scripts/generate-qualityarmory-sell-table.sh`. Jeśli własny
+  `PRE_START_SCRIPT` pomija ten skrypt, przedmiotów QualityArmory nie da się
+  sprzedać (sprzedaż jest blokowana).
 - Broń można też craftować (domyślne receptury QualityArmory).
 - Broń rani moby i graczy. Reguła pełnej zbroi obowiązuje także broń:
   gracza bez pełnej zbroi nie da się postrzelić.
@@ -93,10 +95,12 @@ Skrypty: `scripts/skrzynki.sk` (menu, zakup, otwieranie) i
   poziomów zaklęć (tych powyżej I): Podstawowe +0, Rzadkie +2, Epickie +5,
   Legendarne +10, Mityczne +15. Od Legendarnych przedmioty są netherytowe.
 - Limity po bonusie: Szczęście i Grabież do V, Ciernie do X, Porywistość do III,
-  Mroźny chód do II.
+  Mroźny chód do II, Szybkie przeładowanie do V.
 - Legendarne i Mityczne nagrody są ogłaszane wszystkim graczom, z fajerwerkiem.
 - Skrzynek ani nagród ze skrzynek nie da się sprzedać przez `/sell`
   (znacznik `szydlowski:skrzynki` w opisie).
+- Skrzynki są chronione przed postawieniem, ale można je spalić jako paliwo
+  lub zużyć w ręcznym craftingu (strata gracza).
 - Kolorowe iskry przy nagrodach dojdą razem z paczką tekstur (custom model data
   nagród: 7700001-7700005, skrzynek: `7701000 + rodzaj*10 + rzadkość`).
 

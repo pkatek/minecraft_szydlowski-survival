@@ -5,7 +5,10 @@ on command:
     player is a player
     set {_cmd} to command in lower case
     replace all "economyshop:" in {_cmd} with ""
-    set {_args::*} to arguments split at " "
+    # Puste człony (podwójne spacje) są pomijane: "/sell  10" to "/sell 10".
+    loop arguments split at " ":
+        if loop-value is not "":
+            add loop-value to {_args::*}
     set {_pos} to 1
     if {_cmd} is "sell" or "quicksell":
         set {_pos} to 1
