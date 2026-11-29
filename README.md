@@ -95,7 +95,7 @@ Skrypty: `scripts/skrzynki.sk` (menu, zakup, otwieranie) i
   poziomów zaklęć (tych powyżej I): Podstawowe +0, Rzadkie +2, Epickie +5,
   Legendarne +10, Mityczne +15. Od Legendarnych przedmioty są netherytowe.
 - Limity po bonusie: Szczęście i Grabież do V, Ciernie do X, Porywistość do III,
-  Mroźny chód do II, Szybkie przeładowanie do V.
+  Mroźny chód do II, Szybkie przeładowanie do IV (od V kusza przestaje się ładować).
 - Legendarne i Mityczne nagrody są ogłaszane wszystkim graczom, z fajerwerkiem.
 - Skrzynek ani nagród ze skrzynek nie da się sprzedać przez `/sell`
   (znacznik `szydlowski:skrzynki` w opisie).

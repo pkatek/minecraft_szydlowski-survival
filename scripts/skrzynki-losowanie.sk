@@ -78,7 +78,7 @@ function crateEnchantLimits() :: texts:
     add "thorns:10" to {_l::*}
     add "riptide:3" to {_l::*}
     add "frost walker:2" to {_l::*}
-    add "quick charge:5" to {_l::*}
+    add "quick charge:4" to {_l::*}
     return {_l::*}
 
 # Pula zaklęć rodzaju: "nazwa:maksimum vanilla:grupa wykluczeń" (grupa może być pusta).

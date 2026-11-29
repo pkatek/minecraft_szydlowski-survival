@@ -17,7 +17,7 @@ for needle in 'function crateRollRarity() :: number' 'function crateRarityName(r
     'function crateBuildReward(k: number, r: number) :: item' \
     'Podstawowe' 'Rzadkie' 'Epickie' 'Legendarne' 'Mityczne' \
     '&f' '&9' '&5' '&e' '&c' '7700000' 'szydlowski:skrzynki' \
-    '"fortune:5"' '"looting:5"' '"thorns:10"' '"riptide:3"' '"frost walker:2"' '"quick charge:5"' \
+    '"fortune:5"' '"looting:5"' '"thorns:10"' '"riptide:3"' '"frost walker:2"' '"quick charge:4"' \
     '"sharpness:5' '"smite:5' '"bane of arthropods:5' '"knockback:2' '"fire aspect:2' '"looting:3' \
     '"sweeping edge:3' '"unbreaking:3' '"mending:1' '"efficiency:5' '"fortune:3' '"silk touch:1' \
     '"power:5' '"punch:2' '"flame:1' '"infinity:1' '"quick charge:3' '"piercing:4' '"multishot:1' \
