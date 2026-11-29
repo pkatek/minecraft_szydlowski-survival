@@ -86,6 +86,14 @@ Reguły są w `scripts/full-armor-pvp.sk`. Gracz może zaatakować innego gracza
 - Nowi gracze zaczynają z wyłączonym PvP. Ustawienie zostaje po wylogowaniu
   i restarcie serwera.
 
+## Śmierć
+
+Po śmierci gracz nie traci wszystkiego. Zachowuje ekwipunek oprócz
+**6 losowych stosów z plecaka** (razem z paskiem szybkiego wyboru i drugą
+ręką) oraz **1 losowej założonej części zbroi**. Te przedmioty wypadają na
+ziemię w miejscu śmierci i każdy może je podnieść. Doświadczenie wypada jak
+w zwykłej grze. Reguły są w `scripts/smierc.sk` (liczby w bloku `options:`).
+
 ## Skrzynki
 
 Skrypty: `scripts/skrzynki.sk` (menu, zakup, otwieranie) i

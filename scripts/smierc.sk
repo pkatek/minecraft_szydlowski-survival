@@ -1,0 +1,45 @@
+# Po śmierci gracz zachowuje ekwipunek oprócz 6 losowych stosów z plecaka
+# (pasek szybkiego wyboru, plecak, druga ręka) i 1 losowej założonej części
+# zbroi. Te wypadają na ziemię w miejscu śmierci i każdy może je podnieść.
+# Doświadczenie wypada jak w zwykłej grze.
+#
+# Numery gniazd ekwipunku gracza: 0-35 pasek i plecak, 36-39 zbroja
+# (buty, spodnie, napierśnik, hełm), 40 druga ręka.
+options:
+    utrata_plecak: 6
+    utrata_zbroja: 1
+
+on death of player:
+    keep the inventory
+    clear drops
+    set {_inv} to victim's inventory
+    # Plecak: niepuste gniazda 0-35 i druga ręka.
+    loop integers from 0 to 35:
+        if slot loop-value of {_inv} is not air:
+            add loop-value to {_plecak::*}
+    if slot 40 of {_inv} is not air:
+        add 40 to {_plecak::*}
+    set {_n} to 0
+    while {_n} < {@utrata_plecak}:
+        if size of {_plecak::*} is 0:
+            exit loop
+        set {_pick} to random element out of {_plecak::*}
+        remove {_pick} from {_plecak::*}
+        set {_item} to slot {_pick} of {_inv}
+        add {_item} to drops
+        set slot {_pick} of {_inv} to air
+        add 1 to {_n}
+    # Zbroja: losowa założona część.
+    loop integers from 36 to 39:
+        if slot loop-value of {_inv} is not air:
+            add loop-value to {_zbroja::*}
+    set {_n} to 0
+    while {_n} < {@utrata_zbroja}:
+        if size of {_zbroja::*} is 0:
+            exit loop
+        set {_pick} to random element out of {_zbroja::*}
+        remove {_pick} from {_zbroja::*}
+        set {_item} to slot {_pick} of {_inv}
+        add {_item} to drops
+        set slot {_pick} of {_inv} to air
+        add 1 to {_n}
