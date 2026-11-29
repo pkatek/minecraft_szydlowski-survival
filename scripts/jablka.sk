@@ -49,6 +49,8 @@ function heartsApply(p: player):
     set {_n} to 10 + {szydlowski.serca.stale::%uuid of {_p}%} + {szydlowski.serca.smierc::%uuid of {_p}%}
     if {_n} < 10:
         set {_n} to 10
+    if {_n} > 10 + {@max_dodatkowe}:
+        set {_n} to 10 + {@max_dodatkowe}
     set max health of {_p} to {_n}
 
 # Zakup jabłka typu t: miejsce, saldo, pobranie, danie.
@@ -73,7 +75,7 @@ on consume:
     cancel event
     set {_u} to uuid of player
     if {szydlowski.serca.stale::%{_u}%} + {szydlowski.serca.smierc::%{_u}%} >= {@max_dodatkowe}:
-        send "&cMasz już maksymalnie 30 serc." to player
+        send "&cMasz już maksymalnie %10 + {@max_dodatkowe}% serc." to player
         stop
     # Zabierz dokładnie jedno zjedzone jabłko: ręka główna, a gdy tam go nie ma - lewa.
     if appleDecode(player's tool) is {_t}:
@@ -81,7 +83,7 @@ on consume:
             set item amount of player's tool to (item amount of player's tool - 1)
         else:
             set player's tool to air
-    else:
+    else if appleDecode(player's offhand tool) is {_t}:
         if item amount of player's offhand tool > 1:
             set item amount of player's offhand tool to (item amount of player's offhand tool - 1)
         else:
@@ -116,6 +118,7 @@ on death of player:
 on respawn:
     wait 1 tick
     heartsApply(player)
+    heal player
     set {_u} to uuid of player
     if {szydlowski.serca.strata::%{_u}%} is set:
         delete {szydlowski.serca.strata::%{_u}%}

@@ -66,6 +66,11 @@ function appleShopItem(i: item, t: number) :: item:
     add "&7Kliknij, aby kupić." to {_l::*}
     add {_marker} to {_l::*}
     set lore of {_i} to {_l::*}
+    # Kopia w menu nie może być jadalnym naszym jabłkiem: inny model data niż w appleBuild.
+    if {_t} is 1:
+        set custom model data of {_i} to 7702101
+    else:
+        set custom model data of {_i} to 7702102
     return {_i}
 
 command /crates:
@@ -98,6 +103,12 @@ on inventory click:
     if {_menu} is not set:
         stop
     cancel event
+    # Tylko zwykłe kliknięcie lewym/prawym; podwójne kliknięcie kupowałoby wielokrotnie.
+    if click type is double click:
+        stop
+    if click type is not left mouse button:
+        if click type is not right mouse button:
+            stop
     # Tylko kliknięcia w górny ekwipunek (menu), nie w ekwipunek gracza.
     if clicked inventory is player's inventory:
         stop

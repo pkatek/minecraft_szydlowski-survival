@@ -26,6 +26,17 @@ skrz="$repo_dir/scripts/skrzynki.sk"
 for needle in 'appleBuild(1)' 'appleBuild(2)' 'appleBuy(player, 1)' 'appleBuy(player, 2)'; do
     grep -qF -- "$needle" "$skrz" || fail "skrzynki.sk is missing: $needle"
 done
+# Hardening: double-click, display apples, offhand, clamp, respawn heal, limit message.
+grep -qF -- 'double click' "$skrz" || fail "skrzynki.sk does not ignore double click"
+for needle in '7702101' '7702102'; do
+    grep -qF -- "$needle" "$skrz" || fail "skrzynki.sk is missing: $needle"
+done
+awk '/^function heartsApply/{f=1;next} /^function /{f=0} f' "$sk" | grep -qF -- '{@max_dodatkowe}' \
+    || fail "heartsApply does not clamp to max_dodatkowe"
+awk '/^on respawn/{f=1;next} /^on /{f=0} f' "$sk" | grep -qF -- 'heal player' \
+    || fail "on respawn does not heal player"
+grep -qF -- 'else if appleDecode(player'"'"'s offhand tool) is {_t}:' "$sk" || fail "offhand branch is unchecked"
+if grep -qF -- 'maksymalnie 30 serc' "$sk"; then fail "limit message hard-codes 30"; fi
 for needle in 'Legendarne jabłko' 'Jabłko szczęścia' '100 000$' '20 000$' '30 serc'; do
     grep -qF -- "$needle" "$repo_dir/README.md" || fail "README.md is missing: $needle"
 done
