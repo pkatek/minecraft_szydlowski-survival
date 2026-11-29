@@ -1,6 +1,9 @@
 # Losowanie nagród ze skrzynek: rzadkość, nazwy i budowa przedmiotu z zaklęciami.
 # Funkcje wołane z skrzynki.sk (ten plik ładuje się wcześniej, bo sortuje się przed nim).
 
+# Model założonej zbroi (iskry z paczki zasobów) — eksperyment Skript 2.17.
+using equippable components
+
 # Rzadkość 1-5 wg szans: 60 / 25 / 10 / 4 / 1 %.
 function crateRollRarity() :: number:
     set {_x} to random integer between 1 and 100
@@ -228,4 +231,29 @@ function crateBuildReward(k: number, r: number) :: item:
     set name of {_i} to "%{_color}%%crateKindName({_k})% &7[%{_color}%%{_rname}%&7]"
     set lore of {_i} to "%{_color}%✦ %{_rname}%" and "&8szydlowski:skrzynki"
     set custom model data of {_i} to 7700000 + {_r}
+    # Zbroja od Rzadkiej w górę: model założonej zbroi z iskrami (paczka zasobów).
+    if {_k} >= 8:
+        if {_r} >= 2:
+            set equipped model key of {_i} to "szydlowski:%crateRarityKey({_r})%"
     return {_i}
+
+# Klucz rzadkości w paczce zasobów (modele założonej zbroi).
+function crateRarityKey(r: number) :: text:
+    if {_r} is 2:
+        return "rzadkie"
+    if {_r} is 3:
+        return "epickie"
+    if {_r} is 4:
+        return "legendarne"
+    return "mityczne"
+
+# Zbroja wylosowana przed dodaniem modeli: uzupełnij model przy wejściu.
+on join:
+    loop integers from 0 to 40:
+        set {_it} to slot loop-value of player's inventory
+        set {_cmd} to custom model data of {_it}
+        if {_cmd} >= 7700002:
+            if {_cmd} <= 7700005:
+                if equipped model key of {_it} is "minecraft:diamond" or "minecraft:netherite":
+                    set equipped model key of {_it} to "szydlowski:%crateRarityKey({_cmd} - 7700000)%"
+                    set slot loop-value of player's inventory to {_it}

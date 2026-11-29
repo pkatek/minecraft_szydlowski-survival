@@ -43,7 +43,8 @@ M1 Garand, MP40, PPSh-41, STEN, SW-1911, granaty).
 - Serwer wysyła graczom własną paczkę zasobów z repozytorium
   [szydlowski-survival-resourcepack](https://github.com/pkatek/szydlowski-survival-resourcepack):
   modele broni QualityArmory, kolorowe iskry na przedmiotach ze skrzynek
-  (Rzadkie niebieskie, Epickie fioletowe, Legendarne żółte, Mityczne czerwone)
+  (Rzadkie niebieskie, Epickie fioletowe, Legendarne żółte, Mityczne czerwone),
+  także na założonej zbroi ze skrzynek,
   i nazwy poziomów enchantów XI–XXX. Odrzucenie paczki nie wyrzuca z serwera,
   ale broń wygląda wtedy jak zwykłe przedmioty, a poziomy powyżej X jak
   `enchantment.level.N`.

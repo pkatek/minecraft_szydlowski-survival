@@ -28,6 +28,12 @@ for needle in 'function crateRollRarity() :: number' 'function crateRarityName(r
     grep -qF "$needle" "$roll" || fail "skrzynki-losowanie.sk is missing: $needle"
 done
 
+# Założona zbroja ze skrzynek dostaje model z iskrami z paczki zasobów.
+for needle in 'using equippable components' 'set equipped model key of {_i} to "szydlowski:' \
+    'function crateRarityKey(' 'on join'; do
+    grep -qF "$needle" "$repo_dir/scripts/skrzynki-losowanie.sk" || fail "skrzynki-losowanie.sk is missing: $needle"
+done
+
 shop="$repo_dir/scripts/skrzynki.sk"
 [ -f "$shop" ] || fail "missing scripts/skrzynki.sk"
 for needle in 'command /crates' 'aliases: skrzynki' '40000' '10000' '30000' '75000' '100000' '200000' \
