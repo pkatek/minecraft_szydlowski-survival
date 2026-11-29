@@ -40,8 +40,17 @@ M1 Garand, MP40, PPSh-41, STEN, SW-1911, granaty).
 - Broń można też craftować (domyślne receptury QualityArmory).
 - Broń rani moby i graczy. Reguła pełnej zbroi obowiązuje także broń:
   gracza bez pełnej zbroi nie da się postrzelić.
-- Serwer wysyła graczom resource pack z modelami broni. Odrzucenie go nie
-  wyrzuca z serwera, ale broń wygląda wtedy jak zwykłe przedmioty.
+- Serwer wysyła graczom własną paczkę zasobów z repozytorium
+  [szydlowski-survival-resourcepack](https://github.com/pkatek/szydlowski-survival-resourcepack):
+  modele broni QualityArmory, kolorowe iskry na przedmiotach ze skrzynek
+  (Rzadkie niebieskie, Epickie fioletowe, Legendarne żółte, Mityczne czerwone)
+  i nazwy poziomów enchantów XI–XXX. Odrzucenie paczki nie wyrzuca z serwera,
+  ale broń wygląda wtedy jak zwykłe przedmioty, a poziomy powyżej X jak
+  `enchantment.level.N`.
+- Paczkę ustawia przed startem `scripts/configure-qualityarmory-resourcepack.sh`
+  (`DefaultResourcepackOverride: true` i `DefaultResourcepack` w
+  `plugins/QualityArmory/config.yml`). Adres zmienisz zmienną
+  `QA_RESOURCEPACK_URL`. Na nowym wolumenie paczka działa od drugiego startu.
 - Uprawnienie `qualityarmory.default` (strzelanie, crafting, sklep) nadaje
   grupie `default` skrypt `scripts/qualityarmory-permissions.sk` przy starcie.
 

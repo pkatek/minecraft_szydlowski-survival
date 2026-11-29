@@ -21,6 +21,7 @@ services:
       CFG_CLAIM_BLOCK_PRICE: ${CFG_CLAIM_BLOCK_PRICE:-10.0}
       QA_GUN_PRICE_MULTIPLIER: ${QA_GUN_PRICE_MULTIPLIER:-4}
       QA_AMMO_PRICE_MULTIPLIER: ${QA_AMMO_PRICE_MULTIPLIER:-30}
+      QA_RESOURCEPACK_URL: ${QA_RESOURCEPACK_URL:-https://github.com/pkatek/szydlowski-survival-resourcepack/releases/latest/download/szydlowski-survival.zip}
       MODE: survival
       DIFFICULTY: normal
       MOTD: "Szydłowski Survival | Survival z ekonomią i handlem"
