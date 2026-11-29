@@ -37,12 +37,12 @@ on command:
             if {_n} is not set:
                 send "&cUżycie: &e/sell [ilość]" to player
                 stop
-            if {_n} <= 0:
+            # Tylko liczby całkowite >= 1 są poprawną ilością.
+            if {_n} < 1 or floor({_n}) is not {_n}:
                 send "&cUżycie: &e/sell [ilość]" to player
                 stop
             if {_n} > {_have}:
                 set {_n} to {_have}
-        set {_n} to floor({_n})
         set {_payout} to floor({_unit} * {_n} * 100) / 100
         set {_name} to name of {_tool}
         if {_n} >= {_have}:

@@ -17,4 +17,6 @@ for needle in 'on command:' 'qaSellUnitPrice(' 'szydlowski:skrzynki' 'cancel eve
     grep -qF "$needle" "$sk" || fail "sprzedaz.sk is missing: $needle"
 done
 
+grep -qF 'floor({_n}) is not {_n}' "$sk" || fail "sprzedaz.sk must reject non-integer amounts"
+
 printf 'sprzedaz: OK\n'
