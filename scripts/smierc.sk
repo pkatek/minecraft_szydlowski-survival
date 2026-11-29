@@ -2,6 +2,8 @@
 # (pasek szybkiego wyboru, plecak, druga ręka) i 1 losowej założonej części
 # zbroi. Te wypadają na ziemię w miejscu śmierci i każdy może je podnieść.
 # Doświadczenie wypada jak w zwykłej grze.
+# Priorytet highest: działa po EssentialsX, który dla uprawnienia
+# essentials.keepinv (np. OP) czyści wyrzucane przedmioty — zasada obejmuje wszystkich.
 #
 # Numery gniazd ekwipunku gracza: 0-35 pasek i plecak, 36-39 zbroja
 # (buty, spodnie, napierśnik, hełm), 40 druga ręka.
@@ -9,7 +11,7 @@ options:
     utrata_plecak: 6
     utrata_zbroja: 1
 
-on death of player:
+on death of player with priority highest:
     keep the inventory
     clear drops
     set {_inv} to victim's inventory

@@ -11,7 +11,7 @@ fail() {
 }
 
 [ -f "$sk" ] || fail "missing scripts/smierc.sk"
-for needle in 'on death of player' 'keep the inventory' 'clear drops' 'utrata_plecak: 6' 'utrata_zbroja: 1' \
+for needle in 'on death of player with priority highest' 'keep the inventory' 'clear drops' 'utrata_plecak: 6' 'utrata_zbroja: 1' \
     'loop integers from 0 to 35' 'slot 40 of {_inv}' 'loop integers from 36 to 39' 'add {_item} to drops' \
     'random element out of'; do
     grep -qF "$needle" "$sk" || fail "smierc.sk is missing: $needle"
