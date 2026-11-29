@@ -10,8 +10,11 @@ ENV ICON=/opt/minecraft/server-icon.png \
     CFG_CLAIM_BLOCK_PRICE=10.0 \
     QA_GUN_PRICE_MULTIPLIER=4 \
     QA_AMMO_PRICE_MULTIPLIER=30 \
-    QA_GUN_DAMAGE_MULTIPLIER=0.7 \
-    QA_HEADSHOT_MULTIPLIER=1.5 \
+    QA_GUN_DAMAGE_MULTIPLIER=0.6 \
+    QA_HEADSHOT_MULTIPLIER=1.3 \
+    QA_GUN_MAX_SHOT_DAMAGE=5 \
+    QA_GUN_MAX_DPS=10 \
+    QA_GUN_MAX_HEADSHOT_DAMAGE=10 \
     QA_RESOURCEPACK_URL=https://github.com/pkatek/szydlowski-survival-resourcepack/releases/latest/download/szydlowski-survival.zip \
     PRE_START_SCRIPT=/opt/minecraft/pre-start.sh
 
