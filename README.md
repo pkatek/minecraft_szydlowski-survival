@@ -38,6 +38,11 @@ M1 Garand, MP40, PPSh-41, STEN, SW-1911, granaty).
   `PRE_START_SCRIPT` pomija ten skrypt, przedmiotów QualityArmory nie da się
   sprzedać (sprzedaż jest blokowana).
 - Broń można też craftować (domyślne receptury QualityArmory).
+- Broń jest osłabiona względem domyślnych wartości pluginu: obrażenia ×0,7
+  (np. AK-47 2,1 zamiast 3, Kar98k 7 zamiast 10), strzał w głowę ×1,5
+  zamiast ×3,5 i bez natychmiastowego zabijania. Ustawia to przed startem
+  `scripts/configure-qualityarmory-combat.sh`; mnożniki zmienisz zmiennymi
+  `QA_GUN_DAMAGE_MULTIPLIER` i `QA_HEADSHOT_MULTIPLIER`.
 - Broń rani moby i graczy. Reguła pełnej zbroi obowiązuje także broń:
   gracza bez pełnej zbroi nie da się postrzelić.
 - Serwer wysyła graczom własną paczkę zasobów z repozytorium
