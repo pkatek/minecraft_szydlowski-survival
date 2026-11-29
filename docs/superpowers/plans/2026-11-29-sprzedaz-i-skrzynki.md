@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** `/sell` odkupuje przedmioty QualityArmory za 50% ceny, a `/skrzynki` sprzedaje skrzynki z przedmiotami z losowymi enchantami w pięciu rzadkościach.
+**Goal:** `/sell` odkupuje przedmioty QualityArmory za 50% ceny, a `/crates` (alias `/skrzynki`) sprzedaje skrzynki z przedmiotami z losowymi enchantami w pięciu rzadkościach.
 
 **Architecture:** Skrypt przed startem (`pre-start.sh`) generuje z plików yml QualityArmory funkcję Skript `qaSellUnitPrice`. Statyczny `sprzedaz.sk` przechwytuje komendy sprzedaży EconomyShop i obsługuje przedmioty QA oraz blokuje przedmioty ze skrzynek. Skrzynki to dwa pliki Skript: losowanie (czyste funkcje) i menu/zakup/otwieranie. Paczka tekstur (etap 3 projektu) ma osobny plan; tutaj tylko nadajemy custom model data, których użyje.
 
@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- Teksty dla graczy, komentarze i dokumentacja po polsku; kody kolorów `&`.
+- Teksty dla graczy, komentarze i dokumentacja po polsku; kody kolorów `&`. Nazwy komend po angielsku (decyzja użytkownika): `/crates` z aliasem `/skrzynki`.
 - Znacznik przedmiotów ze skrzynek (skrzynek i nagród): ostatnia linia lore `&8szydlowski:skrzynki`; sprawdzać po tekście bez kolorów `szydlowski:skrzynki`.
 - Custom model data: nagroda = `7700000 + rarity` (7700001–7700005); skrzynka = `7701000 + kind*10 + rarity`, gdzie `rarity = 0` to niespodzianka.
 - Rzadkości (`rarity` 1–5): 1 Podstawowe `&f` +0, 2 Rzadkie `&9` +2, 3 Epickie `&5` +5, 4 Legendarne `&e` +10, 5 Mityczne `&c` +15.
@@ -158,32 +158,32 @@ git commit -m "Generate QualityArmory sell-back price table at startup"
 
 - [ ] **Step 5: Commit** — `git add scripts/skrzynki-losowanie.sk tests/test-skrzynki.sh && git commit -m "Add crate reward rolling with rarity enchant bonuses"`
 
-### Task 4: Menu `/skrzynki`, zakup i otwieranie
+### Task 4: Menu `/crates`, zakup i otwieranie
 
 **Files:**
 - Create: `scripts/skrzynki.sk`
-- Modify: `config/scoreboards.yml` (linia `&7Skrzynki: &f/skrzynki` nad `PvP`, przenumerować w górę), `README.md` (nowa sekcja „Skrzynki”), `tests/test-skrzynki.sh`
+- Modify: `config/scoreboards.yml` (linia `&7Skrzynki: &f/crates` nad `PvP`, przenumerować w górę), `README.md` (nowa sekcja „Skrzynki”), `tests/test-skrzynki.sh`
 
 **Interfaces:**
 - Consumes: funkcje z Task 3.
 - Produces: przedmiot skrzynki: `chest`, custom model data `7701000 + k*10 + r`, ostatnia linia lore `&8szydlowski:skrzynki`.
 
-- [ ] **Step 1: Rozszerz test** o `scripts/skrzynki.sk`: `command /skrzynki`; `options:` z sześcioma cenami z Global Constraints (`40000`, `10000`, `30000`, `75000`, `100000`, `200000`); `7701000`; `crateBuildReward(`; `crateRollRarity(`; `on place`; `cancel event`; `balance`; `config/scoreboards.yml` zawiera `/skrzynki`.
+- [ ] **Step 1: Rozszerz test** o `scripts/skrzynki.sk`: `command /crates`; `aliases: skrzynki`; `options:` z sześcioma cenami z Global Constraints (`40000`, `10000`, `30000`, `75000`, `100000`, `200000`); `7701000`; `crateBuildReward(`; `crateRollRarity(`; `on place`; `cancel event`; `balance`; `config/scoreboards.yml` zawiera `/crates`.
 
 - [ ] **Step 2: Uruchom — ma nie przejść**
 
 - [ ] **Step 3: Napisz `scripts/skrzynki.sk`**:
-  - `command /skrzynki` otwiera menu 1 (chest, 1 rząd, tytuł `&8Skrzynki`): niespodzianka + 5 rzadkości; każda pozycja z ceną, a niespodzianka z szansami w lore. Klik → menu 2 (2 rzędy, tytuł `&8Wybierz przedmiot`) z 11 rodzajami. Klik w menu 2 → zakup. Które menu jest otwarte — metadane gracza `szydlowski.skrzynki.menu` (`"1"` lub `"2:<r>"`), kasowane przy zamknięciu; każdy klik w naszym menu `cancel event`.
+  - `command /crates` z `aliases: skrzynki` otwiera menu 1 (chest, 1 rząd, tytuł `&8Skrzynki`): niespodzianka + 5 rzadkości; każda pozycja z ceną, a niespodzianka z szansami w lore. Klik → menu 2 (2 rzędy, tytuł `&8Wybierz przedmiot`) z 11 rodzajami. Klik w menu 2 → zakup. Które menu jest otwarte — metadane gracza `szydlowski.skrzynki.menu` (`"1"` lub `"2:<r>"`), kasowane przy zamknięciu; każdy klik w naszym menu `cancel event`.
   - Zakup: najpierw miejsce w ekwipunku, potem `balance >= cena`; dopiero wtedy `remove cena from player's balance` i daj skrzynkę. Komunikaty: `&cZa mało pieniędzy. Skrzynka kosztuje &e%cena%$&c.`, `&cZrób miejsce w ekwipunku.`, `&aKupiono skrzynkę. Kliknij ją prawym przyciskiem, aby otworzyć.`
   - Nazwa skrzynki niespodzianki: `&c&l? &6&lN&e&li&a&le&b&ls&9&lp&5&lo&d&ld&c&li&6&la&e&ln&a&lk&b&la &9&l?`; skrzynki rzadkości: `<kolor>Skrzynka: <Rzadkość>`. Lore: `&7Przedmiot: &f<Nazwa>`, `&7Rzadkość: <kolor><Rzadkość>` (niespodzianka: `&7Rzadkość: &flosowa`), `&7Kliknij prawym, aby otworzyć.`, `&8szydlowski:skrzynki`.
   - Otwieranie: prawy klik z naszą skrzynką → `cancel event`; `k`, `r` z custom model data; `r = 0` → `crateRollRarity()`; brak miejsca → komunikat i nic nie zabieraj; inaczej zabierz 1 skrzynkę, daj `crateBuildReward(k, r)`, tytuł `<kolor><Rzadkość>` z podtytułem nazwy przedmiotu, dźwięk; `r >= 4` → fajerwerk w kolorze rzadkości i ogłoszenie `&e%player% &7wylosował(a) <kolor><Rzadkość> &7<Nazwa>!`.
   - `on place` naszej skrzynki → `cancel event` (zabezpieczenie).
 
-- [ ] **Step 4: Scoreboard i README.** Panel: zachowaj kolejność istniejących linii i wstaw `&7Skrzynki: &f/skrzynki` między `Bronie` a `PvP`, numerując od `8` (`Twoje saldo`) w dół do `0` (`Pomoc`). README: sekcja „Skrzynki” z cenami, szansami, bonusami rzadkości, limitami (Szczęście/Grabież ≤ V, Ciernie ≤ X, Porywistość ≤ III, Mroźny chód ≤ II), zakazem sprzedaży i informacją, że kolorowe iskry dojdą z paczką tekstur.
+- [ ] **Step 4: Scoreboard i README.** Panel: zachowaj kolejność istniejących linii i wstaw `&7Skrzynki: &f/crates` między `Bronie` a `PvP`, numerując od `8` (`Twoje saldo`) w dół do `0` (`Pomoc`). README: sekcja „Skrzynki” z cenami, szansami, bonusami rzadkości, limitami (Szczęście/Grabież ≤ V, Ciernie ≤ X, Porywistość ≤ III, Mroźny chód ≤ II), zakazem sprzedaży i informacją, że kolorowe iskry dojdą z paczką tekstur.
 
 - [ ] **Step 5: Uruchom wszystkie testy** (pętla z Task 1 Step 5 plus `tests/test-sprzedaz.sh`, `tests/test-skrzynki.sh`) — wszystkie `OK`.
 
-- [ ] **Step 6: Commit** — `git add scripts/skrzynki.sk config/scoreboards.yml README.md tests/test-skrzynki.sh && git commit -m "Add /skrzynki crate shop with rarity crates and mystery crate"`
+- [ ] **Step 6: Commit** — `git add scripts/skrzynki.sk config/scoreboards.yml README.md tests/test-skrzynki.sh && git commit -m "Add /crates crate shop with rarity crates and mystery crate"`
 
 ### Task 5: Sprawdzenie na serwerze testowym
 

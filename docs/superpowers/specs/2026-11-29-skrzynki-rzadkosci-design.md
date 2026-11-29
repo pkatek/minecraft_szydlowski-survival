@@ -11,7 +11,7 @@ się dać odsprzedać za połowę ceny, a rzadkość ma być widoczna na przedmi
 
 ## Cele, nie-cele, anty-cele
 
-- Cel: menu `/skrzynki` z dwoma rodzajami skrzynek:
+- Cel: menu `/crates` (alias `/skrzynki`; komendy po angielsku — decyzja użytkownika) z dwoma rodzajami skrzynek:
   - **Niespodzianka** (tęczowy „?”) — rzadkość losowana przy otwarciu.
   - **Skrzynka konkretnej rzadkości** — droższa, gwarantuje rzadkość.
 - Cel: `/sell` z broną/amunicją QualityArmory w ręce wypłaca 50% aktualnej
@@ -99,6 +99,7 @@ Paczka tekstur jest taka sama przy każdym podejściu.
   kusza, trójząb, hełm, napierśnik, spodnie, buty.
 - **Materiał:** diamentowy; Legendarne i Mityczne — netherytowy (łuk, kusza,
   trójząb bez zmiany materiału).
+- **Komenda:** `/crates`, alias `/skrzynki` (decyzja użytkownika: komendy po angielsku; napisy po polsku).
 - **Skrzynka to przedmiot** (można ją oddać/sprzedać innemu graczowi);
   otwiera się prawym kliknięciem. Wynik: tytuł na ekranie, dźwięk;
   Legendarne i Mityczne — fajerwerk i ogłoszenie na czacie.
