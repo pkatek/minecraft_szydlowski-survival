@@ -104,6 +104,20 @@ Skrypty: `scripts/skrzynki.sk` (menu, zakup, otwieranie) i
 - Kolorowe iskry przy nagrodach dojdą razem z paczką tekstur (custom model data
   nagród: 7700001-7700005, skrzynek: `7701000 + rodzaj*10 + rzadkość`).
 
+## Jabłka serc
+
+Skrypt: `scripts/jablka.sk`. Jabłka kupisz w `/crates` (sloty 7 i 8 menu głównego).
+
+- Legendarne jabłko kosztuje 100 000$: po zjedzeniu daje +1 serce na stałe.
+- Jabłko szczęścia kosztuje 20 000$: po zjedzeniu 50% szans na +1 serce na
+  stałe i 50% na +1 serce do śmierci.
+- Limit: 30 serc razem (10 podstawowych + do 20 dodatkowych). Przy pełnym
+  limicie jabłka nie da się zjeść.
+- Po śmierci tracisz 1 stałe serce i wszystkie serca do śmierci; nigdy nie
+  spadniesz poniżej 10 serc.
+- Jabłka nie dają efektów zwykłego złotego jabłka (regeneracja, absorpcja itd.).
+- Jabłek nie da się sprzedać przez `/sell` (znacznik `szydlowski:skrzynki`).
+
 ## Cloud66
 
 Repozytorium zawiera `Dockerfile`, którego wymaga Cloud66 do zbudowania obrazu.

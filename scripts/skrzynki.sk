@@ -57,6 +57,17 @@ function crateDecode(i: item) :: number:
         return -1
     return {_d}
 
+# Jabłko do menu: linia ceny i zachęta przed znacznikiem (znacznik zostaje ostatni).
+function appleShopItem(i: item, t: number) :: item:
+    set {_l::*} to lore of {_i}
+    set {_marker} to {_l::%size of {_l::*}%}
+    delete {_l::%size of {_l::*}%}
+    add "&7Cena: &e%applePrice({_t})%$" to {_l::*}
+    add "&7Kliknij, aby kupić." to {_l::*}
+    add {_marker} to {_l::*}
+    set lore of {_i} to {_l::*}
+    return {_i}
+
 command /crates:
     aliases: skrzynki
     executable by: players
@@ -71,6 +82,9 @@ command /crates:
             set name of {_item} to "%crateRarityColor(loop-number)%Skrzynka: %crateRarityName(loop-number)%"
             set lore of {_item} to "&7Cena: &e%cratePrice(loop-number)%$", "&7Wybierz rodzaj przedmiotu."
             set slot (loop-number + 1) of {_gui} to {_item}
+        # Gniazda 7-8: jabłka serc (Legendarne, Szczęścia) z linią ceny przed znacznikiem.
+        set slot 7 of {_gui} to appleShopItem(appleBuild(1), 1)
+        set slot 8 of {_gui} to appleShopItem(appleBuild(2), 2)
         open {_gui} to player
         # Metadane po otwarciu: otwarcie nowego menu zamyka poprzednie.
         set metadata value "szydlowski.skrzynki.menu" of player to "1"
@@ -89,6 +103,13 @@ on inventory click:
         stop
     set {_slot} to index of event-slot
     if {_menu} is "1":
+        # Gniazda 7-8: zakup jabłka serc, menu zostaje otwarte.
+        if {_slot} is 7:
+            appleBuy(player, 1)
+            stop
+        if {_slot} is 8:
+            appleBuy(player, 2)
+            stop
         # Gniazda 1-6: niespodzianka i rzadkości 1-5.
         if {_slot} < 1 or {_slot} > 6:
             stop

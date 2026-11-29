@@ -22,4 +22,12 @@ for needle in 'function appleBuild(t: number) :: item' 'function applePrice(t: n
     grep -qF -- "$needle" "$sk" || fail "jablka.sk is missing: $needle"
 done
 
+skrz="$repo_dir/scripts/skrzynki.sk"
+for needle in 'appleBuild(1)' 'appleBuild(2)' 'appleBuy(player, 1)' 'appleBuy(player, 2)'; do
+    grep -qF -- "$needle" "$skrz" || fail "skrzynki.sk is missing: $needle"
+done
+for needle in 'Legendarne jabłko' 'Jabłko szczęścia' '100 000$' '20 000$' '30 serc'; do
+    grep -qF -- "$needle" "$repo_dir/README.md" || fail "README.md is missing: $needle"
+done
+
 printf 'jablka: OK\n'
