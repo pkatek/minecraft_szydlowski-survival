@@ -1,12 +1,13 @@
 Default:
   titles: '&6&lSurvival'
   scores:
-    7: '&7Twoje saldo'
-    6: '&a%vault_eco_balance_formatted%$'
-    5: ''
-    4: '&7Prace: &f/vjobs'
-    3: '&7Sklep: &f/shop'
-    2: '&7Bronie: &f/qa shop'
+    8: '&7Twoje saldo'
+    7: '&a%vault_eco_balance_formatted%$'
+    6: ''
+    5: '&7Prace: &f/vjobs'
+    4: '&7Sklep: &f/shop'
+    3: '&7Bronie: &f/qa shop'
+    2: '&7Skrzynki: &f/crates'
     1: '&7PvP: &f/pvp'
     0: '&7Pomoc: &f/help'
   defaultHideNumber: true

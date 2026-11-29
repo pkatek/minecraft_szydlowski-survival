@@ -75,6 +75,31 @@ Reguły są w `scripts/full-armor-pvp.sk`. Gracz może zaatakować innego gracza
 - Nowi gracze zaczynają z wyłączonym PvP. Ustawienie zostaje po wylogowaniu
   i restarcie serwera.
 
+## Skrzynki
+
+Skrypty: `scripts/skrzynki.sk` (menu, zakup, otwieranie) i
+`scripts/skrzynki-losowanie.sk` (losowanie rzadkości i budowa nagrody).
+
+- `/crates` (alias `/skrzynki`) otwiera menu: wybierasz skrzynkę, potem rodzaj
+  przedmiotu (miecz, siekiera, kilof, łopata, łuk, kusza, trójząb, hełm,
+  napierśnik, spodnie, buty) i płacisz. Skrzynkę otwierasz prawym przyciskiem
+  myszy; nie da się jej postawić.
+- Ceny (zmieniasz w bloku `options:` na górze `scripts/skrzynki.sk`):
+  niespodzianka 40 000$, Podstawowa 10 000$, Rzadka 30 000$, Epicka 75 000$,
+  Legendarna 100 000$, Mityczna 200 000$.
+- Skrzynka niespodzianka losuje rzadkość: Podstawowe 60%, Rzadkie 25%,
+  Epickie 10%, Legendarne 4%, Mityczne 1%.
+- Nagroda ma 2-4 losowe zaklęcia dla rodzaju przedmiotu. Rzadkość dodaje do
+  poziomów zaklęć (tych powyżej I): Podstawowe +0, Rzadkie +2, Epickie +5,
+  Legendarne +10, Mityczne +15. Od Legendarnych przedmioty są netherytowe.
+- Limity po bonusie: Szczęście i Grabież do V, Ciernie do X, Porywistość do III,
+  Mroźny chód do II.
+- Legendarne i Mityczne nagrody są ogłaszane wszystkim graczom, z fajerwerkiem.
+- Skrzynek ani nagród ze skrzynek nie da się sprzedać przez `/sell`
+  (znacznik `szydlowski:skrzynki` w opisie).
+- Kolorowe iskry przy nagrodach dojdą razem z paczką tekstur (custom model data
+  nagród: 7700001-7700005, skrzynek: `7701000 + rodzaj*10 + rzadkość`).
+
 ## Cloud66
 
 Repozytorium zawiera `Dockerfile`, którego wymaga Cloud66 do zbudowania obrazu.

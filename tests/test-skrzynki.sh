@@ -28,4 +28,13 @@ for needle in 'function crateRollRarity() :: number' 'function crateRarityName(r
     grep -qF "$needle" "$roll" || fail "skrzynki-losowanie.sk is missing: $needle"
 done
 
+shop="$repo_dir/scripts/skrzynki.sk"
+[ -f "$shop" ] || fail "missing scripts/skrzynki.sk"
+for needle in 'command /crates' 'aliases: skrzynki' '40000' '10000' '30000' '75000' '100000' '200000' \
+    '7701000' 'crateBuildReward(' 'crateRollRarity(' 'on place' 'cancel event' 'balance' \
+    'szydlowski:skrzynki' 'szydlowski.skrzynki.menu'; do
+    grep -qF "$needle" "$shop" || fail "skrzynki.sk is missing: $needle"
+done
+grep -qF '/crates' "$repo_dir/config/scoreboards.yml" || fail "scoreboards.yml is missing /crates"
+
 printf 'skrzynki: OK\n'
