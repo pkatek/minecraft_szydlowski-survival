@@ -60,7 +60,9 @@ function crateKindName(k: number) :: text:
         return "Napierśnik"
     if {_k} is 10:
         return "Spodnie"
-    return "Buty"
+    if {_k} is 11:
+        return "Buty"
+    return "Tarcza"
 
 # Bonus do poziomu zaklęć wg rzadkości: 0 / +2 / +5 / +10 / +15.
 function crateRarityBonus(r: number) :: number:
@@ -124,6 +126,9 @@ function crateKindPool(k: number) :: texts:
         add "loyalty:3:" to {_p::*}
         add "channeling:1:" to {_p::*}
         add "riptide:3:" to {_p::*}
+    else if {_k} is 12:
+        # Tarcza: w grze tylko niezniszczalność i naprawa (wspólne poniżej).
+        set {_tarcza} to true
     else:
         # Zbroja (8-11): wspólna grupa ochrony P.
         add "protection:4:P" to {_p::*}
@@ -174,8 +179,10 @@ function crateBuildReward(k: number, r: number) :: item:
         set {_mat} to "%{_tier}% chestplate"
     else if {_k} is 10:
         set {_mat} to "%{_tier}% leggings"
-    else:
+    else if {_k} is 11:
         set {_mat} to "%{_tier}% boots"
+    else:
+        set {_mat} to "shield"
     set {_i} to ({_mat} parsed as item type)
     set {_bonus} to crateRarityBonus({_r})
     set {_limits::*} to crateEnchantLimits()
@@ -233,8 +240,9 @@ function crateBuildReward(k: number, r: number) :: item:
     set custom model data of {_i} to 7700000 + {_r}
     # Zbroja od Rzadkiej w górę: model założonej zbroi z iskrami (paczka zasobów).
     if {_k} >= 8:
-        if {_r} >= 2:
-            set equipped model key of {_i} to "szydlowski:%crateRarityKey({_r})%"
+        if {_k} <= 11:
+            if {_r} >= 2:
+                set equipped model key of {_i} to "szydlowski:%crateRarityKey({_r})%"
     return {_i}
 
 # Klucz rzadkości w paczce zasobów (modele założonej zbroi).

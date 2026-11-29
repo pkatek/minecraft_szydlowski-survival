@@ -34,6 +34,10 @@ for needle in 'using equippable components' 'set equipped model key of {_i} to "
     grep -qF "$needle" "$repo_dir/scripts/skrzynki-losowanie.sk" || fail "skrzynki-losowanie.sk is missing: $needle"
 done
 
+# Tarcza jako 12. rodzaj.
+grep -qF 'return "Tarcza"' "$repo_dir/scripts/skrzynki-losowanie.sk" || fail "skrzynki-losowanie.sk is missing the shield kind"
+grep -qF 'set {_mat} to "shield"' "$repo_dir/scripts/skrzynki-losowanie.sk" || fail "skrzynki-losowanie.sk does not build a shield"
+
 shop="$repo_dir/scripts/skrzynki.sk"
 [ -f "$shop" ] || fail "missing scripts/skrzynki.sk"
 for needle in 'command /crates' 'aliases: skrzynki' '40000' '10000' '30000' '75000' '100000' '200000' \

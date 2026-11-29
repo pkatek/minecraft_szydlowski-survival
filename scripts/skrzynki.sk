@@ -25,7 +25,7 @@ function cratePrice(r: number) :: number:
         return {@cena_4}
     return {@cena_5}
 
-# Skrzynka rodzaju k (1-11) i rzadkości r (0 = niespodzianka).
+# Skrzynka rodzaju k (1-12) i rzadkości r (0 = niespodzianka).
 function crateBuildCrate(k: number, r: number) :: item:
     set {_i} to chest
     if {_r} is 0:
@@ -55,7 +55,7 @@ function crateDecode(i: item) :: number:
     set {_r} to mod({_d}, 10)
     if {_k} < 1:
         return -1
-    if {_k} > 11:
+    if {_k} > 12:
         return -1
     if {_r} > 5:
         return -1
@@ -132,7 +132,7 @@ on inventory click:
             stop
         set {_r} to {_slot} - 1
         set {_gui} to chest inventory with 2 rows named "&8Wybierz przedmiot"
-        loop 11 times:
+        loop 12 times:
             set {_item} to chest
             set name of {_item} to "&f%crateKindName(loop-number)%"
             set lore of {_item} to "&7Cena: &e%cratePrice({_r})%$" and "&7Kliknij, aby kupić."
@@ -140,12 +140,12 @@ on inventory click:
         open {_gui} to player
         set metadata value "szydlowski.skrzynki.menu" of player to "2:%{_r}%"
         stop
-    # Menu 2: zakup. Gniazda 0-10 to rodzaje 1-11.
+    # Menu 2: zakup. Gniazda 0-11 to rodzaje 1-12.
     set {_parts::*} to split {_menu} at ":"
     set {_r} to {_parts::2} parsed as number
     if {_slot} < 0:
         stop
-    if {_slot} > 10:
+    if {_slot} > 11:
         stop
     set {_k} to {_slot} + 1
     set {_crate} to crateBuildCrate({_k}, {_r})

@@ -27,13 +27,25 @@ on command:
     set {_tool} to player's tool
     if {_tool} is air:
         stop
-    # Przedmioty ze skrzynek: blokada sprzedaży.
+    set {_unit} to -1
+    set {_skrzynka} to false
     loop uncolored lore of {_tool}:
         if loop-value contains "szydlowski:skrzynki":
+            set {_skrzynka} to true
+    if {_skrzynka} is true:
+        # Nagroda ze skrzynki (custom model data 7700001-7700005): połowa ceny
+        # skrzynki jej rzadkości (decyzja właściciela, także dla niespodzianek).
+        set {_r} to (custom model data of {_tool}) - 7700000
+        if {_r} >= 1:
+            if {_r} <= 5:
+                set {_unit} to cratePrice({_r}) / 2
+        # Nieotwarte skrzynki i jabłka: bez sprzedaży.
+        if {_unit} < 0:
             cancel event
-            send "&cPrzedmiotów ze skrzynek nie można sprzedać. Możesz je oddać lub wymienić z innym graczem." to player
+            send "&cNieotwartych skrzynek i jabłek nie można sprzedać. Możesz je oddać lub wymienić z innym graczem." to player
             stop
-    set {_unit} to qaSellUnitPrice({_tool})
+    else:
+        set {_unit} to qaSellUnitPrice({_tool})
     if {_unit} >= 0:
         cancel event
         set {_have} to item amount of {_tool}
@@ -62,7 +74,7 @@ on command:
             set item amount of {_left} to ({_have} - {_n})
             set player's tool to {_left}
         add {_payout} to player's balance
-        send "&aSprzedano &e%{_n}%x %{_name}% &aza &e%{_payout}%$ &a(połowa ceny ze sklepu broni)." to player
+        send "&aSprzedano &e%{_n}%x %{_name}% &aza &e%{_payout}%$ &a(połowa ceny)." to player
         stop
     # Inne przedmioty z modelem (custom model data) nie są sprzedawane.
     if custom model data of {_tool} is not 0:

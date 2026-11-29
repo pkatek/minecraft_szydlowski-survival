@@ -25,4 +25,8 @@ grep -qF 'if {_args::%{_pos}%} is set:' "$sk" || fail "sprzedaz.sk must treat a 
 # "arguments split at" nie parsuje się w Skript 2.17; argumenty z pełnej komendy.
 grep -qF 'split full command at " "' "$sk" || fail "sprzedaz.sk must read arguments from the full command"
 
+# Nagrody ze skrzynek (7700001-7700005): połowa ceny skrzynki ich rzadkości.
+grep -qF 'set {_unit} to cratePrice({_r}) / 2' "$sk" || fail "sprzedaz.sk must sell crate rewards for half the crate price"
+grep -qF '(custom model data of {_tool}) - 7700000' "$sk" || fail "sprzedaz.sk must read the reward rarity from custom model data"
+
 printf 'sprzedaz: OK\n'

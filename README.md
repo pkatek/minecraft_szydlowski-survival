@@ -102,7 +102,7 @@ Skrypty: `scripts/skrzynki.sk` (menu, zakup, otwieranie) i
 
 - `/crates` (alias `/skrzynki`) otwiera menu: wybierasz skrzynkę, potem rodzaj
   przedmiotu (miecz, siekiera, kilof, łopata, łuk, kusza, trójząb, hełm,
-  napierśnik, spodnie, buty) i płacisz. Skrzynkę otwierasz prawym przyciskiem
+  napierśnik, spodnie, buty, tarcza) i płacisz. Skrzynkę otwierasz prawym przyciskiem
   myszy; nie da się jej postawić.
 - Ceny (zmieniasz w bloku `options:` na górze `scripts/skrzynki.sk`):
   niespodzianka 40 000$, Podstawowa 10 000$, Rzadka 30 000$, Epicka 75 000$,
@@ -115,8 +115,11 @@ Skrypty: `scripts/skrzynki.sk` (menu, zakup, otwieranie) i
 - Limity po bonusie: Szczęście i Grabież do V, Ciernie do X, Porywistość do III,
   Mroźny chód do II, Szybkie przeładowanie do IV (od V kusza przestaje się ładować).
 - Legendarne i Mityczne nagrody są ogłaszane wszystkim graczom, z fajerwerkiem.
-- Skrzynek ani nagród ze skrzynek nie da się sprzedać przez `/sell`
-  (znacznik `szydlowski:skrzynki` w opisie).
+- Nagrody ze skrzynek sprzedaje się przez `/sell` za połowę ceny skrzynki ich
+  rzadkości: Podstawowe 5 000$, Rzadkie 15 000$, Epickie 37 500$,
+  Legendarne 50 000$, Mityczne 100 000$ — także te z niespodzianki (świadoma
+  decyzja: niespodzianka może się opłacić). Nieotwartych skrzynek nie da się
+  sprzedać.
 - Skrzynki są chronione przed postawieniem, ale można je spalić jako paliwo
   lub zużyć w ręcznym craftingu (strata gracza).
 - Kolorowe iskry przy nagrodach dojdą razem z paczką tekstur (custom model data
