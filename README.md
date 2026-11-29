@@ -27,7 +27,11 @@ Serwer ma plugin [QualityArmory](https://modrinth.com/plugin/qualityarmory)
 M1 Garand, MP40, PPSh-41, STEN, SW-1911, granaty).
 
 - `/qa shop` — sklep z bronią i amunicją; płaci się dolarami z `/bal`
-  (EssentialsX przez Vault). Ceny to domyślne ceny pluginu.
+  (EssentialsX przez Vault). Broń kosztuje 4× cenę domyślną pluginu,
+  a amunicja 30× (np. AK-47 20000$ zamiast 5000$, Kar98k 10000$ zamiast 2500$,
+  nabój 9mm 60$ zamiast 2$).
+  Granaty, apteczki, pancerze i dodatki mają ceny domyślne.
+- Komendy `/qa shop` i `/pvp` są widoczne na panelu po prawej stronie ekranu.
 - Broń można też craftować (domyślne receptury QualityArmory).
 - Broń rani moby i graczy. Reguła pełnej zbroi obowiązuje także broń:
   gracza bez pełnej zbroi nie da się postrzelić.
@@ -37,6 +41,24 @@ M1 Garand, MP40, PPSh-41, STEN, SW-1911, granaty).
   grupie `default` skrypt `scripts/qualityarmory-permissions.sk` przy starcie.
 
 W Cloud66 dopisz URL pluginu z `compose.yaml` do zmiennej `PLUGINS` w panelu.
+
+Ceny ustawia przed startem Paper `scripts/configure-qualityarmory-prices.sh`
+(wywoływany z `scripts/pre-start.sh`). Mnożniki zmienisz w `.env` lub
+zmiennych usługi Cloud66:
+
+```text
+QA_GUN_PRICE_MULTIPLIER=4
+QA_AMMO_PRICE_MULTIPLIER=30
+```
+
+Skrypt zmienia pole `price` w `plugins/QualityArmory/newGuns/*.yml` (broń)
+i `plugins/QualityArmory/ammo/*.yml` (amunicja). Przy pierwszej zmianie
+zapisuje cenę pluginu jako `szydlowskiBasePrice` i zawsze liczy
+`price = szydlowskiBasePrice × mnożnik`, więc restart nie mnoży ceny ponownie.
+Ręczna zmiana `price` w tych plikach jest nadpisywana przy starcie — aby
+zmienić cenę jednej broni, zmień jej `szydlowskiBasePrice`. QualityArmory
+tworzy te pliki przy pierwszym starcie, więc na nowym wolumenie nowe ceny
+działają dopiero od drugiego uruchomienia.
 
 ## PvP
 
@@ -280,7 +302,7 @@ jest domyślnie przyznane graczom; sprawdź LuckPerms, jeśli wcześniej je odeb
 Po dodaniu tej funkcji przebuduj i wdróż obraz w Cloud66. Lokalnie użyj
 `docker compose up -d --build`. Samo `gpreload` nie pobiera nowych plików
 z repozytorium. Jeśli masz własny `PRE_START_SCRIPT` ustawiony w panelu,
-uwzględnij w nim wywołanie `/opt/minecraft/configure-claims.sh`.
+uwzględnij w nim wywołanie `/opt/minecraft/pre-start.sh`.
 Po wdrożeniu sprawdź `/bal`, `/claimslist` i zakup jednego bloku zwykłym graczem:
 saldo powinno zmniejszyć się o 10$, a pula wzrosnąć o 1.
 

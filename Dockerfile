@@ -8,7 +8,9 @@ ENV ICON=/opt/minecraft/server-icon.png \
     INIT_MEMORY=1G \
     STOP_DURATION=90 \
     CFG_CLAIM_BLOCK_PRICE=10.0 \
-    PRE_START_SCRIPT=/opt/minecraft/configure-claims.sh
+    QA_GUN_PRICE_MULTIPLIER=4 \
+    QA_AMMO_PRICE_MULTIPLIER=30 \
+    PRE_START_SCRIPT=/opt/minecraft/pre-start.sh
 
 HEALTHCHECK --start-period=5m --interval=30s --timeout=10s --retries=5 CMD mc-health
 
@@ -16,4 +18,4 @@ COPY server-icon.png /opt/minecraft/server-icon.png
 COPY scripts/*.sk /plugins/Skript/scripts/
 COPY config/scoreboards.yml /plugins/SimpleScore/scoreboards.yml
 COPY config/griefprevention-economy.json /opt/minecraft/griefprevention-economy.json
-COPY --chmod=755 scripts/configure-claims.sh /opt/minecraft/configure-claims.sh
+COPY --chmod=755 scripts/configure-claims.sh scripts/configure-qualityarmory-prices.sh scripts/pre-start.sh /opt/minecraft/

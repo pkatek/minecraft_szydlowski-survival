@@ -19,6 +19,8 @@ services:
       MEMORY: ${MEMORY:-4G}
       INIT_MEMORY: ${INIT_MEMORY:-1G}
       CFG_CLAIM_BLOCK_PRICE: ${CFG_CLAIM_BLOCK_PRICE:-10.0}
+      QA_GUN_PRICE_MULTIPLIER: ${QA_GUN_PRICE_MULTIPLIER:-4}
+      QA_AMMO_PRICE_MULTIPLIER: ${QA_AMMO_PRICE_MULTIPLIER:-30}
       MODE: survival
       DIFFICULTY: normal
       MOTD: "Szydłowski Survival | Survival z ekonomią i handlem"
