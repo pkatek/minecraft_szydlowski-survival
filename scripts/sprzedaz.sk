@@ -1,0 +1,60 @@
+# Przechwytuje /sell (EconomyShop): broń i amunicja z QualityArmory są
+# skupowane za połowę ceny ze sklepu broni, a przedmiotów ze skrzynek
+# nie da się sprzedać. Reszta trafia do EconomyShop bez zmian.
+on command:
+    player is a player
+    set {_cmd} to command in lower case
+    replace all "economyshop:" in {_cmd} with ""
+    set {_args::*} to arguments split at " "
+    set {_pos} to 1
+    if {_cmd} is "sell" or "quicksell":
+        set {_pos} to 1
+    else if {_cmd} is "shop" or "es" or "economyshop":
+        if {_args::1} is not "sell":
+            stop
+        # /shop sell bez "hand" otwiera menu EconomyShop.
+        if {_args::2} is not "hand":
+            stop
+        set {_pos} to 3
+    else:
+        stop
+    set {_tool} to player's tool
+    if {_tool} is air:
+        stop
+    # Przedmioty ze skrzynek: blokada sprzedaży.
+    loop uncolored lore of {_tool}:
+        if loop-value contains "szydlowski:skrzynki":
+            cancel event
+            send "&cPrzedmiotów ze skrzynek nie można sprzedać. Możesz je oddać lub wymienić z innym graczem." to player
+            stop
+    set {_unit} to qaSellUnitPrice({_tool})
+    if {_unit} >= 0:
+        cancel event
+        set {_have} to item amount of {_tool}
+        set {_n} to {_have}
+        if {_args::%{_pos}%} is set:
+            set {_n} to {_args::%{_pos}%} parsed as number
+            if {_n} is not set:
+                send "&cUżycie: &e/sell [ilość]" to player
+                stop
+            if {_n} <= 0:
+                send "&cUżycie: &e/sell [ilość]" to player
+                stop
+            if {_n} > {_have}:
+                set {_n} to {_have}
+        set {_n} to floor({_n})
+        set {_payout} to floor({_unit} * {_n} * 100) / 100
+        set {_name} to name of {_tool}
+        if {_n} >= {_have}:
+            set player's tool to air
+        else:
+            set {_left} to {_tool}
+            set item amount of {_left} to ({_have} - {_n})
+            set player's tool to {_left}
+        add {_payout} to player's balance
+        send "&aSprzedano &e%{_n}%x %{_name}% &aza &e%{_payout}%$ &a(połowa ceny ze sklepu broni)." to player
+        stop
+    # Inne przedmioty z modelem (custom model data) nie są sprzedawane.
+    if custom model data of {_tool} is not 0:
+        cancel event
+        send "&cTego przedmiotu nie można teraz sprzedać." to player

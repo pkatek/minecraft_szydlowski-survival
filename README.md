@@ -32,6 +32,9 @@ M1 Garand, MP40, PPSh-41, STEN, SW-1911, granaty).
   nabój 9mm 60$ zamiast 2$).
   Granaty, apteczki, pancerze i dodatki mają ceny domyślne.
 - Komendy `/qa shop` i `/pvp` są widoczne na panelu po prawej stronie ekranu.
+- `/sell` z bronią, amunicją lub innym przedmiotem z `/qa shop` w ręce sprzedaje
+  go za połowę aktualnej ceny ze sklepu (amunicja za sztukę). Tabelę cen tworzy
+  przy starcie `scripts/generate-qualityarmory-sell-table.sh`.
 - Broń można też craftować (domyślne receptury QualityArmory).
 - Broń rani moby i graczy. Reguła pełnej zbroi obowiązuje także broń:
   gracza bez pełnej zbroi nie da się postrzelić.
