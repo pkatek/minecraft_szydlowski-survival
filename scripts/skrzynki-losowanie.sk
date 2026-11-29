@@ -1,0 +1,223 @@
+# Losowanie nagród ze skrzynek: rzadkość, nazwy i budowa przedmiotu z zaklęciami.
+# Funkcje wołane z skrzynki.sk (ten plik ładuje się wcześniej, bo sortuje się przed nim).
+
+# Rzadkość 1-5 wg szans: 60 / 25 / 10 / 4 / 1 %.
+function crateRollRarity() :: number:
+    set {_x} to random integer between 1 and 100
+    if {_x} <= 60:
+        return 1
+    if {_x} <= 85:
+        return 2
+    if {_x} <= 95:
+        return 3
+    if {_x} <= 99:
+        return 4
+    return 5
+
+function crateRarityName(r: number) :: text:
+    if {_r} is 1:
+        return "Podstawowe"
+    if {_r} is 2:
+        return "Rzadkie"
+    if {_r} is 3:
+        return "Epickie"
+    if {_r} is 4:
+        return "Legendarne"
+    return "Mityczne"
+
+function crateRarityColor(r: number) :: text:
+    if {_r} is 1:
+        return "&f"
+    if {_r} is 2:
+        return "&9"
+    if {_r} is 3:
+        return "&5"
+    if {_r} is 4:
+        return "&e"
+    return "&c"
+
+function crateKindName(k: number) :: text:
+    if {_k} is 1:
+        return "Miecz"
+    if {_k} is 2:
+        return "Siekiera"
+    if {_k} is 3:
+        return "Kilof"
+    if {_k} is 4:
+        return "Łopata"
+    if {_k} is 5:
+        return "Łuk"
+    if {_k} is 6:
+        return "Kusza"
+    if {_k} is 7:
+        return "Trójząb"
+    if {_k} is 8:
+        return "Hełm"
+    if {_k} is 9:
+        return "Napierśnik"
+    if {_k} is 10:
+        return "Spodnie"
+    return "Buty"
+
+# Bonus do poziomu zaklęć wg rzadkości: 0 / +2 / +5 / +10 / +15.
+function crateRarityBonus(r: number) :: number:
+    if {_r} is 2:
+        return 2
+    if {_r} is 3:
+        return 5
+    if {_r} is 4:
+        return 10
+    if {_r} is 5:
+        return 15
+    return 0
+
+# Limity poziomów po bonusie (nazwa:limit).
+function crateEnchantLimits() :: texts:
+    add "fortune:5" to {_l::*}
+    add "looting:5" to {_l::*}
+    add "thorns:10" to {_l::*}
+    add "riptide:3" to {_l::*}
+    add "frost walker:2" to {_l::*}
+    return {_l::*}
+
+# Pula zaklęć rodzaju: "nazwa:maksimum vanilla:grupa wykluczeń" (grupa może być pusta).
+# Z jednej grupy trafia najwyżej jedno zaklęcie. Dodatkowo riptide wyklucza
+# loyalty i channeling (obsługa w crateBuildReward).
+function crateKindPool(k: number) :: texts:
+    if {_k} is 1:
+        add "sharpness:5:A" to {_p::*}
+        add "smite:5:A" to {_p::*}
+        add "bane of arthropods:5:A" to {_p::*}
+        add "knockback:2:" to {_p::*}
+        add "fire aspect:2:" to {_p::*}
+        add "looting:3:" to {_p::*}
+        add "sweeping edge:3:" to {_p::*}
+    else if {_k} is 2:
+        add "sharpness:5:A" to {_p::*}
+        add "smite:5:A" to {_p::*}
+        add "bane of arthropods:5:A" to {_p::*}
+        add "efficiency:5:" to {_p::*}
+        add "fortune:3:F" to {_p::*}
+        add "silk touch:1:F" to {_p::*}
+    else if {_k} is 3 or {_k} is 4:
+        add "efficiency:5:" to {_p::*}
+        add "fortune:3:F" to {_p::*}
+        add "silk touch:1:F" to {_p::*}
+    else if {_k} is 5:
+        add "power:5:" to {_p::*}
+        add "punch:2:" to {_p::*}
+        add "flame:1:" to {_p::*}
+        add "infinity:1:I" to {_p::*}
+        add "mending:1:I" to {_p::*}
+        add "unbreaking:3:" to {_p::*}
+        return {_p::*}
+    else if {_k} is 6:
+        add "quick charge:3:" to {_p::*}
+        add "piercing:4:M" to {_p::*}
+        add "multishot:1:M" to {_p::*}
+    else if {_k} is 7:
+        add "impaling:5:" to {_p::*}
+        add "loyalty:3:" to {_p::*}
+        add "channeling:1:" to {_p::*}
+        add "riptide:3:" to {_p::*}
+    else:
+        # Zbroja (8-11): wspólna grupa ochrony P.
+        add "protection:4:P" to {_p::*}
+        add "fire protection:4:P" to {_p::*}
+        add "blast protection:4:P" to {_p::*}
+        add "projectile protection:4:P" to {_p::*}
+        if {_k} is 8:
+            add "respiration:3:" to {_p::*}
+            add "aqua affinity:1:" to {_p::*}
+        else if {_k} is 10:
+            add "swift sneak:3:" to {_p::*}
+        else if {_k} is 11:
+            add "feather falling:4:" to {_p::*}
+            add "depth strider:3:D" to {_p::*}
+            add "frost walker:2:D" to {_p::*}
+            add "soul speed:3:" to {_p::*}
+        add "thorns:3:" to {_p::*}
+    # Wspólne dla wszystkich poza łukiem (łuk zwrócił wcześniej).
+    add "unbreaking:3:" to {_p::*}
+    add "mending:1:" to {_p::*}
+    return {_p::*}
+
+# Gotowy przedmiot nagrody: materiał wg rodzaju i rzadkości, 2-4 losowe zaklęcia.
+function crateBuildReward(k: number, r: number) :: item:
+    set {_color} to crateRarityColor({_r})
+    set {_rname} to crateRarityName({_r})
+    # Materiał: diamentowy, od rzadkości 4 netherytowy; łuk, kusza, trójząb bez zmiany.
+    set {_tier} to "diamond"
+    if {_r} >= 4:
+        set {_tier} to "netherite"
+    if {_k} is 1:
+        set {_mat} to "%{_tier}% sword"
+    else if {_k} is 2:
+        set {_mat} to "%{_tier}% axe"
+    else if {_k} is 3:
+        set {_mat} to "%{_tier}% pickaxe"
+    else if {_k} is 4:
+        set {_mat} to "%{_tier}% shovel"
+    else if {_k} is 5:
+        set {_mat} to "bow"
+    else if {_k} is 6:
+        set {_mat} to "crossbow"
+    else if {_k} is 7:
+        set {_mat} to "trident"
+    else if {_k} is 8:
+        set {_mat} to "%{_tier}% helmet"
+    else if {_k} is 9:
+        set {_mat} to "%{_tier}% chestplate"
+    else if {_k} is 10:
+        set {_mat} to "%{_tier}% leggings"
+    else:
+        set {_mat} to "%{_tier}% boots"
+    set {_i} to ({_mat} parsed as item type)
+    set {_bonus} to crateRarityBonus({_r})
+    set {_limits::*} to crateEnchantLimits()
+    # Kandydaci jako lista o kolejnych indeksach.
+    loop crateKindPool({_k}):
+        add loop-value to {_cand::*}
+    set {_count} to random integer between 2 and 4
+    loop {_count} times:
+        if size of {_cand::*} is 0:
+            stop loop
+        set {_pick} to random integer between 1 and size of {_cand::*}
+        set {_parts::*} to split {_cand::%{_pick}%} at ":"
+        set {_ename} to {_parts::1}
+        set {_max} to {_parts::2} parsed as number
+        set {_group} to {_parts::3}
+        # Usuń wybrane i wszystkie wykluczone przez nie.
+        clear {_keep::*}
+        loop {_cand::*}:
+            set {_o::*} to split loop-value at ":"
+            set {_drop} to false
+            if {_o::1} is {_ename}:
+                set {_drop} to true
+            if {_group} is not "" and {_o::3} is {_group}:
+                set {_drop} to true
+            # Riptide wyklucza loyalty i channeling (i odwrotnie).
+            if {_ename} is "riptide" and ({_o::1} is "loyalty" or {_o::1} is "channeling"):
+                set {_drop} to true
+            if ({_ename} is "loyalty" or {_ename} is "channeling") and {_o::1} is "riptide":
+                set {_drop} to true
+            if {_drop} is false:
+                add loop-value to {_keep::*}
+        clear {_cand::*}
+        loop {_keep::*}:
+            add loop-value to {_cand::*}
+        set {_level} to random integer between 1 and {_max}
+        if {_max} > 1:
+            add {_bonus} to {_level}
+        loop {_limits::*}:
+            set {_l::*} to split loop-value at ":"
+            if {_l::1} is {_ename}:
+                set {_lim} to {_l::2} parsed as number
+                if {_level} > {_lim}:
+                    set {_level} to {_lim}
+        # Poziom powyżej limitu vanilla: enchant z typu zaklęcia sparsowanego z tekstu.
+        enchant {_i} with ("%{_ename}% %{_level}%" parsed as enchantment type)
+    set name of {_i} to "%{_color}%%crateKindName({_k})% &7[%{_color}%%{_rname}%&7]"
+    set lore of {_i} to "%{_color}✦ %{_rname}%" and "&8szydlowski:skrzynki"
+    set custom model data of {_i} to 7700000 + {_r}
+    return {_i}

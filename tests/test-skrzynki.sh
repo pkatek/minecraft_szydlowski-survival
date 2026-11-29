@@ -1,0 +1,31 @@
+#!/bin/sh
+# Static check: crate reward rolling (scripts/skrzynki-losowanie.sk).
+set -eu
+
+repo_dir=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)
+roll="$repo_dir/scripts/skrzynki-losowanie.sk"
+
+fail() {
+    printf 'FAIL: %s\n' "$1" >&2
+    exit 1
+}
+
+[ -f "$roll" ] || fail "missing scripts/skrzynki-losowanie.sk"
+
+for needle in 'function crateRollRarity() :: number' 'function crateRarityName(r: number) :: text' \
+    'function crateRarityColor(r: number) :: text' 'function crateKindName(k: number) :: text' \
+    'function crateBuildReward(k: number, r: number) :: item' \
+    'Podstawowe' 'Rzadkie' 'Epickie' 'Legendarne' 'Mityczne' \
+    '&f' '&9' '&5' '&e' '&c' '7700000' 'szydlowski:skrzynki' \
+    '"fortune:5"' '"looting:5"' '"thorns:10"' '"riptide:3"' '"frost walker:2"' \
+    '"sharpness:5' '"smite:5' '"bane of arthropods:5' '"knockback:2' '"fire aspect:2' '"looting:3' \
+    '"sweeping edge:3' '"unbreaking:3' '"mending:1' '"efficiency:5' '"fortune:3' '"silk touch:1' \
+    '"power:5' '"punch:2' '"flame:1' '"infinity:1' '"quick charge:3' '"piercing:4' '"multishot:1' \
+    '"impaling:5' '"loyalty:3' '"channeling:1' '"riptide:3' '"protection:4' '"fire protection:4' \
+    '"blast protection:4' '"projectile protection:4' '"respiration:3' '"aqua affinity:1' '"thorns:3' \
+    '"swift sneak:3' '"feather falling:4' '"depth strider:3' '"frost walker:2' '"soul speed:3' \
+    'Miecz' 'Siekiera' 'Kilof' 'Łopata' 'Łuk' 'Kusza' 'Trójząb' 'Hełm' 'Napierśnik' 'Spodnie' 'Buty'; do
+    grep -qF "$needle" "$roll" || fail "skrzynki-losowanie.sk is missing: $needle"
+done
+
+printf 'skrzynki: OK\n'
