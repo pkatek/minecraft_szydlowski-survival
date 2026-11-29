@@ -34,7 +34,7 @@ value() { awk -v key="$2" '$0 ~ "^" key ":" { sub(/^[^:]*:[[:space:]]*/, ""); pr
 for run in 1 2 3; do
     sh "$script" >/dev/null || fail "run $run failed"
     [ "$(value "$qa/newGuns/default_kar98k.yml" price)" = 6000 ] || fail "run $run: gun price is not 4x"
-    [ "$(value "$qa/ammo/default_9mm.yml" price)" = 60 ] || fail "run $run: ammo price is not 30x"
+    [ "$(value "$qa/ammo/default_9mm.yml" price)" = 600 ] || fail "run $run: ammo price is not 300x"
     [ "$(value "$qa/newGuns/default_kar98k.yml" szydlowskiBasePrice)" = 1500 ] || fail "run $run: base price not stored"
 done
 grep -qF '  price: 7' "$qa/ammo/default_9mm.yml" || fail "nested keys must stay unchanged"

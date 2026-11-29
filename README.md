@@ -28,8 +28,8 @@ M1 Garand, MP40, PPSh-41, STEN, SW-1911, granaty).
 
 - `/qa shop` — sklep z bronią i amunicją; płaci się dolarami z `/bal`
   (EssentialsX przez Vault). Broń kosztuje 4× cenę domyślną pluginu,
-  a amunicja 30× (np. AK-47 20000$ zamiast 5000$, Kar98k 10000$ zamiast 2500$,
-  nabój 9mm 60$ zamiast 2$).
+  a amunicja 300× (np. AK-47 20000$ zamiast 5000$, Kar98k 10000$ zamiast 2500$,
+  paczka 50 naboi 9mm 600$ zamiast 2$).
   Granaty, apteczki, pancerze i dodatki mają ceny domyślne.
 - Komendy `/qa shop` i `/pvp` są widoczne na panelu po prawej stronie ekranu.
 - `/sell` z bronią, amunicją lub innym przedmiotem z `/qa shop` w ręce sprzedaje
@@ -72,7 +72,7 @@ zmiennych usługi Cloud66:
 
 ```text
 QA_GUN_PRICE_MULTIPLIER=4
-QA_AMMO_PRICE_MULTIPLIER=30
+QA_AMMO_PRICE_MULTIPLIER=300
 ```
 
 Skrypt zmienia pole `price` w `plugins/QualityArmory/newGuns/*.yml` (broń)

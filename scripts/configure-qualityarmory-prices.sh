@@ -10,7 +10,7 @@
 set -eu
 
 gun_multiplier=${QA_GUN_PRICE_MULTIPLIER:-4}
-ammo_multiplier=${QA_AMMO_PRICE_MULTIPLIER:-30}
+ammo_multiplier=${QA_AMMO_PRICE_MULTIPLIER:-300}
 qa_dir="${SERVER_DIR:-/data}/plugins/QualityArmory"
 
 for value in "$gun_multiplier" "$ammo_multiplier"; do
