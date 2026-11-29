@@ -48,7 +48,7 @@ function crateDecode(i: item) :: number:
             set {_found} to true
     if {_found} is false:
         return -1
-    set {_d} to custom model data of {_i} - 7701000
+    set {_d} to (custom model data of {_i}) - 7701000
     if {_d} < 0:
         return -1
     set {_k} to floor({_d} / 10)
@@ -62,7 +62,6 @@ command /crates:
     executable by: players
     trigger:
         set {_gui} to chest inventory with 1 rows named "&8Skrzynki"
-        set {_odds} to "&7Szanse: &f60%%&7 Podstawowe, &925%%&7 Rzadkie, &510%%&7 Epickie, &e4%%&7 Legendarne, &c1%%&7 Mityczne"
         set {_item} to chest
         set name of {_item} to "&c&l? &6&lN&e&li&a&le&b&ls&9&lp&5&lo&d&ld&c&li&6&la&e&ln&a&lk&b&la &9&l?"
         set lore of {_item} to "&7Cena: &e%cratePrice(0)%$", "&7Losowa rzadkość:", "&f60%%&7 Podstawowe", "&925%%&7 Rzadkie", "&510%%&7 Epickie", "&e4%%&7 Legendarne", "&c1%%&7 Mityczne"
@@ -144,8 +143,8 @@ on right click:
     if player can't hold {_reward}:
         send "&cZrób miejsce w ekwipunku." to player
     else:
-        if player's tool's amount > 1:
-            remove 1 from player's tool's amount
+        if item amount of player's tool > 1:
+            set item amount of player's tool to (item amount of player's tool - 1)
         else:
             set player's tool to air
         give {_reward} to player
@@ -155,14 +154,14 @@ on right click:
         play sound "entity.player.levelup" to player
         if {_r} >= 4:
             if {_r} is 4:
-                launch ball large coloured yellow firework at player's location timed 1
+                launch ball large coloured yellow at player's location with duration 1
             else:
-                launch ball large coloured red firework at player's location timed 1
+                launch ball large coloured red at player's location with duration 1
             broadcast "&e%player% &7wylosował(a) %{_color}%%{_rname}% &7%crateKindName({_k})%!"
     wait 2 ticks
     delete metadata value "szydlowski.skrzynki.otwieranie" of player
 
 # Zabezpieczenie: naszej skrzynki nie da się postawić.
 on place:
-    if crateDecode(player's tool) >= 0:
+    if crateDecode(player's tool) >= 0 or crateDecode(player's offhand tool) >= 0:
         cancel event
