@@ -38,13 +38,17 @@ M1 Garand, MP40, PPSh-41, STEN, SW-1911, granaty).
   `PRE_START_SCRIPT` pomija ten skrypt, przedmiotów QualityArmory nie da się
   sprzedać (sprzedaż jest blokowana).
 - Broń można też craftować (domyślne receptury QualityArmory).
-- Broń jest osłabiona względem domyślnych wartości pluginu: obrażenia ×0,7
-  (np. AK-47 2,1 zamiast 3, Kar98k 7 zamiast 10), strzał w głowę ×1,5
-  zamiast ×3,5 i bez natychmiastowego zabijania. Ustawia to przed startem
-  `scripts/configure-qualityarmory-combat.sh`; mnożniki zmienisz zmiennymi
-  `QA_GUN_DAMAGE_MULTIPLIER` i `QA_HEADSHOT_MULTIPLIER`.
-- Broń rani moby i graczy. Reguła pełnej zbroi obowiązuje także broń:
-  gracza bez pełnej zbroi nie da się postrzelić.
+- Broń nie jest mocniejsza od zwykłej broni (wartości w punktach zdrowia,
+  2 = 1 serce, gracz ma 20): obrażenia ×0,6 względem pluginu, ale jeden strzał
+  najwyżej 5 (łuk ~6), najwyżej 10 na sekundę (miecz diamentowy ~11), strzał
+  w głowę ×1,3 (plugin ×3,5) i najwyżej 10 (5 serc), bez natychmiastowego
+  zabijania. Przykłady: AK-47 1,8 (głowa 2,3), Kar98k 5 (głowa 6,5),
+  strzelba 5 za cały strzał, RPG 5. Ustawia to przed startem
+  `scripts/configure-qualityarmory-combat.sh`; wartości zmienisz zmiennymi
+  `QA_GUN_DAMAGE_MULTIPLIER`, `QA_HEADSHOT_MULTIPLIER`, `QA_GUN_MAX_SHOT_DAMAGE`,
+  `QA_GUN_MAX_DPS` i `QA_GUN_MAX_HEADSHOT_DAMAGE`.
+- Broń rani moby i graczy. Gracza można postrzelić tylko wtedy, gdy obaj mają
+  włączone PvP (`/pvp`).
 - Serwer wysyła graczom własną paczkę zasobów z repozytorium
   [szydlowski-survival-resourcepack](https://github.com/pkatek/szydlowski-survival-resourcepack):
   modele broni QualityArmory, kolorowe iskry na przedmiotach ze skrzynek
@@ -83,7 +87,7 @@ działają dopiero od drugiego uruchomienia.
 ## PvP
 
 Reguły są w `scripts/full-armor-pvp.sk`. Gracz może zaatakować innego gracza
-(także bronią) tylko wtedy, gdy obaj mają włączone PvP, a ofiara ma pełną zbroję.
+(także bronią) tylko wtedy, gdy obaj mają włączone PvP. Zbroja nie ma znaczenia.
 
 - `/pvp` przełącza PvP, a `/pvp on` i `/pvp off` ustawiają je wprost.
   Gracz z wyłączonym PvP nie może być atakowany ani atakować innych graczy.
@@ -296,7 +300,7 @@ przypięte wersje pluginów:
 
 - EssentialsX — ekonomia, saldo i przelewy (`/bal`, `/pay`).
 - PlaceholderAPI i SimpleScore — saldo na panelu po prawej stronie ekranu.
-- Skript — blokuje PvP wobec gracza, który nie ma pełnego zestawu zbroi.
+- Skript — PvP włączane i wyłączane przez gracza (`/pvp`), skrzynki, sprzedaż i inne skrypty.
 - VaultUnlocked — łączy ekonomię z pluginami sklepowymi i pracami.
 - LuckPerms — rangi i uprawnienia.
 - GriefPrevention — ochrona działek graczy.
@@ -423,7 +427,7 @@ obecnie przypięte pluginy. Nowsza wersja gry może wymagać aktualizacji plugin
 ## Sprawdzenie zmian na serwerze testowym
 
 Po zbudowaniu obrazu sprawdź logi ładowania Skript (bez błędów składni),
-panel salda, ikonę oraz blokadę PvP dla gracza bez pełnej zbroi.
+panel salda, ikonę oraz blokadę PvP dla gracza z wyłączonym PvP.
 Dla teleportów sprawdź z trzema graczami:
 
 - Udana akceptacja: przeniesienie do celu i dokładnie 100$ opłaty;

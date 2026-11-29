@@ -1,5 +1,7 @@
-# PvP wymaga, żeby obaj gracze mieli je włączone (/pvp) i żeby ofiara miała
-# pełną zbroję. Dotyczy też broni QualityArmory (atakującym jest strzelec).
+# PvP wymaga tylko, żeby obaj gracze mieli je włączone (/pvp). Dotyczy też
+# broni QualityArmory (atakującym jest strzelec). Dawny wymóg pełnej zbroi
+# usunięty na prośbę właściciela; nazwa pliku zostaje, bo serwer nie kasuje
+# starych skryptów z wolumenu.
 on damage of player:
     attacker is a player
     # Własny granat lub strzała to nie PvP.
@@ -11,16 +13,6 @@ on damage of player:
     if {szydlowski.pvp.off::%uuid of victim%} is true:
         cancel event
         send "&c%name of victim% ma wyłączone PvP." to attacker
-        stop
-    # Skript 2.17 nie łączy warunków przez or w jednej linii — "if any".
-    if any:
-        victim's helmet is air
-        victim's chestplate is air
-        victim's leggings are air
-        victim's boots are air
-    then:
-        cancel event
-        send "&cPvP jest dostępne dopiero, gdy gracz ma pełną zbroję." to attacker
         stop
     # Blokuje /pvp off przez 30 sekund od walki (ucieczka z przegranej walki).
     set {szydlowski.pvp.lastcombat::%uuid of attacker%} to now
@@ -45,7 +37,7 @@ command /pvp [<text>]:
             set {_mode} to "off"
         if {_mode} is "on":
             delete {szydlowski.pvp.off::%{_key}%}
-            send "&aPvP włączone. Możesz walczyć z graczami, którzy też mają je włączone (ofiara musi mieć pełną zbroję)." to player
+            send "&aPvP włączone. Możesz walczyć z graczami, którzy też mają je włączone" to player
             stop
         if {_mode} is not "off":
             send "&cUżycie: &e/pvp&c, &e/pvp on&c lub &e/pvp off&c." to player
