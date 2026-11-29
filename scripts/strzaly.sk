@@ -1,0 +1,50 @@
+# Minimum obrażeń z broni palnej (QualityArmory) w gracza: trafienie zabiera
+# co najmniej 1 serce, trafienie w głowę co najmniej 2 serca — także przez
+# najlepszą zbroję z enchantami. Gdy broń zadaje więcej, zostaje zwykła wartość.
+#
+# Pocisk rozpoznajemy po broni w ręce strzelca i surowych obrażeniach:
+# QualityArmory zadaje dokładnie "damage" broni (tułów) albo damage x mnożnik
+# głowy (1.3). Inne wartości (np. uderzenie bronią z bliska) nie są pociskiem.
+# qaGunDamage generuje przy starcie generate-qualityarmory-sell-table.sh.
+options:
+    min_tulow: 1
+    min_glowa: 2
+
+# Priorytet highest: po full-armor-pvp.sk (PvP wyłączone) i /god z EssentialsX.
+on damage of player with priority highest:
+    if event is cancelled:
+        stop
+    attacker is a player
+    victim is not attacker
+    set {_g} to qaGunDamage(attacker's tool)
+    if {_g} <= 0:
+        stop
+    # Skript podaje obrażenia w sercach; QualityArmory liczy w punktach (2 = 1 serce).
+    set {_ratio} to (damage * 2) / {_g}
+    if {_ratio} < 0.95:
+        stop
+    set {_min} to {@min_tulow}
+    if {_ratio} > 1.15:
+        set {_min} to {@min_glowa}
+    else if {_ratio} > 1.05:
+        stop
+    # Strzelba: wiele śrucin w tym samym ticku — minimum liczone raz na strzał.
+    set {_u} to uuid of victim
+    if {-szydlowski.strzal::%{_u}%} is set:
+        if difference between {-szydlowski.strzal::%{_u}%} and now is less than 40 milliseconds:
+            stop
+    set {-szydlowski.strzal::%{_u}%} to now
+    set {_before} to health of victim
+    wait 1 tick
+    if victim is dead:
+        stop
+    set {_lost} to {_before} - health of victim
+    if {_lost} < {_min}:
+        set {_new} to {_before} - {_min}
+        if {_new} <= 0:
+            kill victim
+        else:
+            set health of victim to {_new}
+
+on quit:
+    delete {-szydlowski.strzal::%uuid of player%}

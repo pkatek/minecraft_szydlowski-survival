@@ -48,6 +48,9 @@ M1 Garand, MP40, PPSh-41, STEN, SW-1911, granaty).
   `scripts/configure-qualityarmory-combat.sh`; wartości zmienisz zmiennymi
   `QA_GUN_DAMAGE_MULTIPLIER`, `QA_PISTOL_DAMAGE_MULTIPLIER`, `QA_HEADSHOT_MULTIPLIER`, `QA_GUN_MAX_SHOT_DAMAGE`,
   `QA_GUN_MAX_DPS` i `QA_GUN_MAX_HEADSHOT_DAMAGE`.
+- Trafienie z broni w gracza zabiera zawsze co najmniej 1 serce, a w głowę
+  co najmniej 2 serca — także przez Mityczną zbroję (`scripts/strzaly.sk`,
+  liczby w `options:`). Strzał ze strzelby liczy się raz, nie za każdą śrucinę.
 - Broń rani moby i graczy. Gracza można postrzelić tylko wtedy, gdy obaj mają
   włączone PvP (`/pvp`).
 - Serwer wysyła graczom własną paczkę zasobów z repozytorium
