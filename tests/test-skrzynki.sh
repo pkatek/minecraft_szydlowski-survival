@@ -36,6 +36,8 @@ for needle in 'command /crates' 'aliases: skrzynki' '40000' '10000' '30000' '750
     grep -qF "$needle" "$shop" || fail "skrzynki.sk is missing: $needle"
 done
 grep -qF '/crates' "$repo_dir/config/scoreboards.yml" || fail "scoreboards.yml is missing /crates"
+# SimpleScore shows the board named exactly "default" (lowercase) to every player.
+[ "$(head -n 1 "$repo_dir/config/scoreboards.yml")" = 'default:' ] || fail "scoreboards.yml must start with 'default:' (lowercase), otherwise the sidebar is hidden"
 
 # Lint dla wszystkich skryptów: gołe loop-value w pętli zagnieżdżonej w innej
 # pętli (Skript: "multiple loops match") oraz nieparzysta liczba znaków %.
