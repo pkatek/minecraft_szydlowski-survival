@@ -1,0 +1,46 @@
+# Napis nad graczem: przy nicku znak PvP (⚔ czerwony = włączone, ☮ szary =
+# wyłączone), pod nickiem aktualna liczba serc (np. "12 ❤").
+#
+# Używa zwykłej tablicy wyników gry (drużyny i wynik pod nickiem); SimpleScore
+# rysuje panel po prawej własnymi pakietami, więc sobie nie przeszkadzają.
+# Skript nie ma składni drużyn, dlatego komendy serwera — wywoływane tylko przy
+# zmianie, żeby nie zaśmiecać logów.
+
+on load:
+    wait 3 seconds
+    execute console command "scoreboard objectives add serca dummy {text:""❤"",color:""red""}"
+    execute console command "scoreboard objectives setdisplay below_name serca"
+    execute console command "team add pvp_wl"
+    execute console command "team modify pvp_wl suffix {text:"" ⚔"",color:""red""}"
+    execute console command "team modify pvp_wl seeFriendlyInvisibles false"
+    execute console command "team add pvp_wyl"
+    execute console command "team modify pvp_wyl suffix {text:"" ☮"",color:""gray""}"
+    execute console command "team modify pvp_wyl seeFriendlyInvisibles false"
+    # Po przeładowaniu skryptu wszystko ustawiane od nowa.
+    delete {-szydlowski.napis.hp::*}
+    delete {-szydlowski.napis.team::*}
+
+every second:
+    loop all players:
+        set {_p} to loop-player
+        set {_u} to uuid of {_p}
+        set {_hp} to ceil(health of {_p})
+        set {_old} to {-szydlowski.napis.hp::%{_u}%}
+        if {_old} is not set:
+            set {_old} to -1
+        if {_old} is not {_hp}:
+            set {-szydlowski.napis.hp::%{_u}%} to {_hp}
+            execute console command "scoreboard players set %name of {_p}% serca %{_hp}%"
+        set {_team} to "pvp_wl"
+        if {szydlowski.pvp.off::%{_u}%} is true:
+            set {_team} to "pvp_wyl"
+        set {_oldteam} to {-szydlowski.napis.team::%{_u}%}
+        if {_oldteam} is not set:
+            set {_oldteam} to ""
+        if {_oldteam} is not {_team}:
+            set {-szydlowski.napis.team::%{_u}%} to {_team}
+            execute console command "team join %{_team}% %name of {_p}%"
+
+on join:
+    delete {-szydlowski.napis.hp::%uuid of player%}
+    delete {-szydlowski.napis.team::%uuid of player%}

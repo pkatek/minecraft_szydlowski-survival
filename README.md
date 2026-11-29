@@ -87,6 +87,14 @@ Reguły są w `scripts/full-armor-pvp.sk`. Gracz może zaatakować innego gracza
 - Nowi gracze zaczynają z wyłączonym PvP. Ustawienie zostaje po wylogowaniu
   i restarcie serwera.
 
+## Napis nad graczem
+
+Nad każdym graczem widać przy nicku znak PvP (**⚔** czerwony — PvP włączone,
+**☮** szary — wyłączone), a pod nickiem aktualną liczbę serc (np. `12 ❤`).
+Skrypt `scripts/napis.sk` ustawia przy starcie wynik `serca` (pod nickiem)
+i drużyny `pvp_wl`/`pvp_wyl` w tablicy wyników gry i co sekundę aktualizuje je
+tylko przy zmianie. Panel SimpleScore po prawej działa niezależnie.
+
 ## Śmierć
 
 Po śmierci gracz nie traci wszystkiego. Zachowuje ekwipunek oprócz
